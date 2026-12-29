@@ -1193,15 +1193,22 @@ a { color: inherit; }
   border: 1px solid var(--cc-border);
   border-radius: 2px;
   background: var(--cc-surface);
+  overflow: hidden;
 }
 
 .template-thumb i,
 .template-thumb b { display: block; width: 74%; height: 2px; background: #C4C4C4; }
 .template-thumb i:first-child { width: 48%; height: 4px; margin-bottom: 1px; background: var(--cc-ink); }
 .template-thumb b { width: 42%; height: 1px; margin-top: 2px; background: var(--cc-muted); }
-.template-thumb-modern { flex-direction: row; flex-wrap: wrap; align-content: flex-start; column-gap: 3px; }
-.template-thumb-modern i { width: 46%; height: 36px; background: var(--cc-surface-hover); }
-.template-thumb-modern i:first-child { width: 28%; height: 36px; background: #D0D0D0; }
+.template-thumb-modern {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  column-gap: 3px;
+  padding: 5px;
+}
+.template-thumb-modern i { width: 100%; height: 2px; align-self: center; background: #C4C4C4; }
+.template-thumb-modern i:first-child { grid-row: 1 / -1; grid-column: 1; width: 100%; height: 100%; margin: 0; background: #D0D0D0; }
 .template-thumb-modern b { display: none; }
 .template-thumb-technical i,
 .template-thumb-technical b { height: 1px; background: #B0B0B0; }
@@ -1639,9 +1646,7 @@ a { color: inherit; }
   .editor-bottom-bar { flex-direction: column; align-items: stretch; }
   .editor-bottom-bar .button-primary { width: 100%; }
 
-  .preview-scroll { padding: var(--space-3); overflow-x: auto; }
-  .resume-scaler { max-width: none; overflow: visible; }
-  .resume-scaler-inner { margin: 0 auto; }
+  .preview-scroll { padding: var(--space-3); }
 
   .app-footer > div { flex-direction: column; align-items: flex-start; gap: var(--space-1); padding-block: var(--space-4); }
   .toast { right: var(--space-4); bottom: var(--space-4); }

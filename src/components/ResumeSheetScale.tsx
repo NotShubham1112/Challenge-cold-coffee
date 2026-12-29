@@ -4,8 +4,8 @@ const SHEET_WIDTH = 794
 
 /**
  * Scales the A4 preview sheet to fit the preview stage without changing its
- * document dimensions. On narrow mobile screens the sheet keeps its true size
- * and scrolls inside the stage so the text stays readable.
+ * document dimensions, so the whole page stays visible at every width. Print
+ * output uses the unscaled document.
  */
 export default function ResumeSheetScale({ children }: { children: ReactNode }) {
   const outerRef = useRef<HTMLDivElement>(null)
@@ -20,7 +20,7 @@ export default function ResumeSheetScale({ children }: { children: ReactNode }) 
 
     const update = () => {
       const available = outer.clientWidth
-      const next = available < 480 ? 1 : Math.min(1, available / SHEET_WIDTH)
+      const next = Math.min(1, available / SHEET_WIDTH)
       setScale(next)
       setHeight(inner.offsetHeight * next)
     }
