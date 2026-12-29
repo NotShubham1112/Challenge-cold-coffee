@@ -1,7 +1,7 @@
 "use client";
 /**
- * Monochrome Bayer-dithered FloatingDock redesigned for Cold Coffee (BRAND_KIT.md).
- * Desktop dock is positioned horizontally; mobile dock expands upward from a trigger.
+ * Monochrome floating navigation for Cold Coffee (BRAND_KIT.md).
+ * Desktop keeps its horizontal dock; mobile uses a fixed, safe-area-aware capsule.
  */
 
 import { cn } from "@/lib/utils";

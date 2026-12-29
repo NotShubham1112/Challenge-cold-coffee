@@ -490,6 +490,7 @@ export default function App() {
         },
       ]
 
+  // This flow has no account-authentication gate; only expose mobile app navigation after real profile data loads.
   const mobileDockVisible = screen !== 'landing' && Boolean(analysis) && !analysisLoading && !analysisError
 
   return (

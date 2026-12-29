@@ -49,14 +49,13 @@
   --cc-primary: #171717;
   --cc-primary-hover: #303030;
   --cc-on-primary: #ffffff;
-  /* Accent: one controlled hue, reserved for the Dither signature and
-     small uppercase labels. Never for body copy, controls or the resume. */
+  /* Neutral emphasis stays within the monochrome Cold Coffee palette. */
   --cc-accent: #171717;
   --cc-accent-soft: #f3f3f1;
   --cc-accent-line: #e5e5e2;
-  /* Beam sweep on the closing CTA cover — accent hue that also reads on ink */
+  /* Monochrome highlight used by editorial interaction details. */
   --cc-beam: #40403e;
-  /* Hero word payoff — bright hues, legible on white at display size */
+  /* Hero word animation uses the ink token to keep the wordmark monochrome. */
   --cc-word-bright: #171717;
   --cc-word-rose: #171717;
   --cc-word-red: #171717;
@@ -75,7 +74,7 @@
   --dither-mid: #777773;
   --dither-high: #171717;
 
-  /* Dither palette — accent signature, used in one or two moments only */
+  /* Secondary Dither ramp stays monochrome in every theme. */
   --dither-accent-low: #d8d8d5;
   --dither-accent-mid: #777773;
   --dither-accent-high: #171717;
@@ -237,11 +236,11 @@
   --dither-accent-mid: #a5a5a0;
   --dither-accent-high: #f5f5f3;
   --cc-beam: #a5a5a0;
-  --color-1: oklch(66.2% 0.225 25.9);
-  --color-2: oklch(60.4% 0.26 302);
-  --color-3: oklch(69.6% 0.165 251);
-  --color-4: oklch(80.2% 0.134 225);
-  --color-5: oklch(90.7% 0.231 133);
+  --color-1: #f5f5f3;
+  --color-2: #cfcfca;
+  --color-3: #a5a5a0;
+  --color-4: #686864;
+  --color-5: #383838;
 }
 
 /* ==========================================================================
