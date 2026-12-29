@@ -2,12 +2,15 @@
 
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CheckCircle2, CircleHelp, Coffee,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CheckCircle2, CircleHelp,
   Download, ExternalLink, FileText, FolderGit2, Github, Layers, LoaderCircle, LockKeyhole,
   Plus, Printer, RefreshCw, RotateCcw, Save, Search, ShieldCheck, SlidersHorizontal, Sparkles, X,
 } from 'lucide-react'
 import { LandingSections } from './components/LandingSections'
 import { LandingStage } from './components/landing/LandingStage'
+import { PixelWord } from './components/landing/PixelWord'
+import { STACK_STRIP, TechLogo } from './components/TechLogo'
+import { Dither } from './components/ui/dither'
 import RepoExplorer, { type RepoFilters } from './components/RepoExplorer'
 import ResumePreview from './components/ResumePreview'
 import ResumeSheetScale from './components/ResumeSheetScale'
@@ -36,6 +39,7 @@ const TEMPLATE_TITLES: Record<ResumeTemplate, { title: string; detail: string }>
   technical: { title: 'Technical Minimal', detail: 'Compact · editorial' },
 }
 const BLANK_FILTERS: RepoFilters = { search: '', language: '', sort: 'updated', showForks: true }
+const STAGE_DITHER = ['var(--dither-accent-low)', 'var(--dither-accent-mid)', 'var(--dither-accent-high)'] as const
 
 function initials(name: string): string {
   return name.split(/\s+/).map((word) => word[0]).join('').slice(0, 2).toUpperCase()
@@ -385,7 +389,7 @@ export default function App() {
     ? [
         {
           title: 'Home',
-          icon: <Coffee className="h-full w-full" />,
+          icon: <img src="/logo.svg" alt="" className="h-full w-full object-contain" />,
           href: '#landing-title',
           active: true,
           onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
@@ -427,7 +431,7 @@ export default function App() {
     : [
         {
           title: 'Home',
-          icon: <Coffee className="h-full w-full" />,
+          icon: <img src="/logo.svg" alt="" className="h-full w-full object-contain" />,
           href: '#',
           onClick: startOver,
         },
@@ -469,28 +473,90 @@ export default function App() {
       <main id="main-content">
         {screen === 'landing' && (
           <>
+            <header className="site-header page-width">
+              <a
+                className="site-brand"
+                href="#landing-title"
+                onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- bundled brand mark */}
+                <img src="/logo.svg" alt="" width={24} height={21} />
+                Resume Enchantment
+              </a>
+              <nav className="site-nav" aria-label="Sections">
+                <a href="#problem">Problem</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#showcase">Product</a>
+                <a href="#trust">Evidence</a>
+              </nav>
+              <a
+                className="site-header-cta"
+                href="#github-username"
+                onClick={(event) => {
+                  event.preventDefault()
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  document.getElementById('github-username')?.focus()
+                }}
+              >
+                Analyze my GitHub
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            </header>
+
             <section className="landing-hero page-width" aria-labelledby="landing-title">
-              <div className="landing-hero-head">
-                <p className="eyebrow landing-kicker"><span className="eyebrow-rule" aria-hidden="true" />Your work is your proof</p>
-                <h1 id="landing-title">Your GitHub has a story.<br />Make it your resume.</h1>
+              <div className="landing-hero-inner">
+                <h1 id="landing-title">
+                  <span className="sr-only">Your GitHub has a story. Make it your resume.</span>
+                  <span aria-hidden="true">
+                    Your GitHub has a <PixelWord />
+                    <br />
+                    Make it{' '}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- bundled brand mark */}
+                    <img className="hero-inline-mark" src="/logo.svg" alt="" width={64} height={56} />{' '}
+                    your resume.
+                  </span>
+                </h1>
+                <p className="landing-lede">Turn your real projects into a professional resume, backed by the work you’ve actually done.</p>
+                <form className="username-form" onSubmit={handleUsernameSubmit} noValidate>
+                  <label htmlFor="github-username" className="sr-only">GitHub username</label>
+                  <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
+                    <span className="username-prefix" aria-hidden="true">github.com /</span>
+                    <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="Enter your GitHub username" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
+                    <button type="submit" className="button-primary landing-submit" disabled={analysisLoading}>
+                      <span>Analyze my GitHub</span><ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                  {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Free to start · No resume template hunting · Public GitHub data only</p>}
+                </form>
+                <p className="api-note hero-note"><CircleHelp size={14} aria-hidden="true" />GitHub’s anonymous API has a usage limit. If it’s reached, we’ll show when you can try again.</p>
               </div>
-              <div className="landing-hero-body">
-                <div className="landing-copy">
-                  <p className="landing-lede">Turn your real projects into a professional resume, backed by the work you’ve actually done.</p>
-                  <form className="username-form" onSubmit={handleUsernameSubmit} noValidate>
-                    <label htmlFor="github-username">GitHub username</label>
-                    <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
-                      <span className="username-prefix" aria-hidden="true">github.com /</span>
-                      <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="Enter your GitHub username" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
-                      <button type="submit" className="button-primary landing-submit" disabled={analysisLoading}>
-                        <span>Analyze my GitHub</span><ArrowRight size={16} aria-hidden="true" />
-                      </button>
-                    </div>
-                    {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Free to start · No resume template hunting · Public GitHub data only</p>}
-                  </form>
-                  <p className="api-note"><CircleHelp size={14} aria-hidden="true" />GitHub’s anonymous API has a usage limit. If it’s reached, we’ll show when you can try again.</p>
+
+              <div className="hero-preview">
+                <div className="hero-preview-frame">
+                  <Dither
+                    pattern="horizon"
+                    colors={STAGE_DITHER}
+                    dotSize={1}
+                    intensity={0.5}
+                    speed={0}
+                    interactive={false}
+                    className="hero-preview-dither"
+                  />
+                  <LandingStage />
                 </div>
-                <LandingStage />
+                <p className="stage-caption">Illustrative preview. Your own repositories, evidence and resume appear here.</p>
+              </div>
+
+              <div className="logo-strip">
+                <p className="logo-strip-label">Built from the stacks you already ship</p>
+                <ul className="logo-strip-row">
+                  {STACK_STRIP.map((tech) => (
+                    <li className="logo-strip-item" key={tech}>
+                      <TechLogo name={tech} size={18} />
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </section>
             <LandingSections
@@ -522,7 +588,7 @@ export default function App() {
                 <h1>{analysisError}</h1>
                 {analysisError.toLowerCase().includes('rate limit') && <p>{analysisRateLimitReset && `The current rate limit resets around ${new Date(analysisRateLimitReset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. `}You can retry then, or switch to another public profile.</p>}
                 <div className="button-row"><button type="button" className="button-primary" onClick={() => void runAnalysis(usernameInput)}><RefreshCw size={15} />Try again</button><button type="button" className="button-secondary" onClick={startOver}>Use another username</button></div>
-                <p className="tiny-note">The profile may be private, deleted, or temporarily unavailable. Cold Coffee doesn’t use cached or placeholder profile data.</p>
+                <p className="tiny-note">The profile may be private, deleted, or temporarily unavailable. Resume Enchantment doesn’t use cached or placeholder profile data.</p>
               </section>
             )}
 
@@ -550,18 +616,18 @@ export default function App() {
                 <section className="evidence-summary" aria-label="Evidence summary">
                   <div className="summary-cell"><span className="summary-number">{analysis.repositories.length}</span><span className="summary-label">public repos owned by @{analysis.profile.login}</span></div>
                   <div className="summary-cell"><span className="summary-number">{Object.keys(analysis.languageTotals).length}</span><span className="summary-label">languages from GitHub data</span></div>
-                  <div className="summary-cell summary-languages"><span className="summary-label">MOST USED LANGUAGES · CODE BYTES</span><div className="language-bars">{languages.length ? languages.map(([language]) => <span className="language-bar-item" key={language} title={`${language}: ${formatLanguageShare(language, analysis.languageTotals)}%`}><i style={{ width: `${Math.max(8, formatLanguageShare(language, analysis.languageTotals))}%` }} /><b>{language}</b><small>{formatLanguageShare(language, analysis.languageTotals) === 0 ? '<1' : formatLanguageShare(language, analysis.languageTotals)}%</small></span>) : <span className="tiny-note">No language data available yet.</span>}</div></div>
+                  <div className="summary-cell summary-languages"><span className="summary-label">MOST USED LANGUAGES · CODE BYTES</span><div className="language-bars">{languages.length ? languages.map(([language]) => <span className="language-bar-item" key={language} title={`${language}: ${formatLanguageShare(language, analysis.languageTotals)}%`}><i style={{ width: `${Math.max(8, formatLanguageShare(language, analysis.languageTotals))}%` }} /><b><TechLogo name={language} size={13} />{language}</b><small>{formatLanguageShare(language, analysis.languageTotals) === 0 ? '<1' : formatLanguageShare(language, analysis.languageTotals)}%</small></span>) : <span className="tiny-note">No language data available yet.</span>}</div></div>
                 </section>
 
                 <section className="skills-evidence" aria-labelledby="skills-heading">
                   <div className="skills-heading"><div><p className="eyebrow">SIGNALS, NOT ASSUMPTIONS</p><h2 id="skills-heading">Skills found in the public work</h2></div><span className="evidence-source-label"><Sparkles size={13} />From repository metadata and README text</span></div>
-                  {analysis.skills.length > 0 ? <div className="evidence-skills-list">{analysis.skills.slice(0, 16).map((skill) => <span className="evidence-skill" title={sourceDetail(skill)} key={skill.name}>{skill.name}<small>{skill.repoCount} repo{skill.repoCount === 1 ? '' : 's'}</small></span>)}</div> : <div className="soft-empty"><p>No distinct skills could be extracted from the available project metadata.</p><p>Choose repositories below to review their README and add the skills you can personally confirm in the resume setup.</p></div>}
+                  {analysis.skills.length > 0 ? <div className="evidence-skills-list">{analysis.skills.slice(0, 16).map((skill) => <span className="evidence-skill" title={sourceDetail(skill)} key={skill.name}><TechLogo name={skill.name} size={14} />{skill.name}<small>{skill.repoCount} repo{skill.repoCount === 1 ? '' : 's'}</small></span>)}</div> : <div className="soft-empty"><p>No distinct skills could be extracted from the available project metadata.</p><p>Choose repositories below to review their README and add the skills you can personally confirm in the resume setup.</p></div>}
                   {analysis.readmeFailures > 0 && <p className="readme-missing-note"><CircleHelp size={13} aria-hidden="true" />Some project README files were missing or unavailable; other public evidence is still used.</p>}
                 </section>
 
                 <RepoExplorer analysis={analysis} selected={selectedRepos} filters={filters} onSelectedChange={setSelectedRepos} onFiltersChange={setFilters} />
                 <div className="profile-bottom-cta"><div><p className="eyebrow">NEXT, YOUR CONTEXT</p><p>Choose a role and add details that GitHub can’t know.</p></div><button className="button-primary" type="button" onClick={() => goTo('setup')}>Continue to resume setup <ArrowRight size={15} aria-hidden="true" /></button></div>
-                <p className="privacy-line"><LockKeyhole size={13} />This profile is public GitHub data. Cold Coffee does not store or send it to a private service.</p>
+                <p className="privacy-line"><LockKeyhole size={13} />This profile is public GitHub data. Resume Enchantment does not store or send it to a private service.</p>
               </>
             )}
           </div>
@@ -582,13 +648,13 @@ export default function App() {
                   <label className="field"><span>Target role</span><select value={targetRole} onChange={(event) => setTargetRole(event.target.value)}>{ROLE_OPTIONS.map((role) => <option value={role} key={role}>{role}</option>)}</select></label>
                   {targetRole === 'Other / custom role' && <label className="field"><span>Your target title</span><input value={customRole} onChange={(event) => setCustomRole(event.target.value)} placeholder="e.g. Data Platform Engineer" /></label>}
                 </div>
-                <label className="field job-description-field"><span>Job description <small>optional · used only to prioritize matching skills in your draft</small></span><textarea rows={6} maxLength={8000} value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} placeholder="Paste a job description here. Cold Coffee will not treat it as proof that you have a skill or qualification." /><span className="character-count">{jobDescription.length} / 8,000</span></label>
+                <label className="field job-description-field"><span>Job description <small>optional · used only to prioritize matching skills in your draft</small></span><textarea rows={6} maxLength={8000} value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} placeholder="Paste a job description here. Resume Enchantment will not treat it as proof that you have a skill or qualification." /><span className="character-count">{jobDescription.length} / 8,000</span></label>
                 <div className="trust-callout"><CircleHelp size={16} aria-hidden="true" /><p>The job description helps sort repository-backed skills, but it never turns a requirement into a claim about you.</p></div>
               </section>
 
               <section className="form-section">
                 <div className="form-section-title"><span className="section-step">02</span><div><h2>Pick your project evidence</h2><p>Only selected repos appear in the draft. Change your selection any time.</p></div></div>
-                {selectedRepos.length ? <div className="selected-project-list">{analysis.repositories.filter((repo) => selectedRepos.includes(repo.name)).map((repo) => <label className="selected-project" key={repo.id}><input type="checkbox" checked onChange={() => setSelectedRepos(selectedRepos.filter((name) => name !== repo.name))} /><span className="selected-project-name"><Github size={14} aria-hidden="true" />{repo.name}</span><span className="selected-project-language">{repo.language || 'Language not listed'}</span></label>)}</div> : <div className="empty-inline"><Search size={16} /><span>No repositories selected yet. Return to GitHub evidence and feature a public project, or add your own verified experience below.</span><button type="button" className="text-button" onClick={() => goTo('profile')}>Choose projects</button></div>}
+                {selectedRepos.length ? <div className="selected-project-list">{analysis.repositories.filter((repo) => selectedRepos.includes(repo.name)).map((repo) => <label className="selected-project" key={repo.id}><input type="checkbox" checked onChange={() => setSelectedRepos(selectedRepos.filter((name) => name !== repo.name))} /><span className="selected-project-name"><Github size={14} aria-hidden="true" />{repo.name}</span><span className="selected-project-language">{repo.language && <TechLogo name={repo.language} size={13} />}{repo.language || 'Language not listed'}</span></label>)}</div> : <div className="empty-inline"><Search size={16} /><span>No repositories selected yet. Return to GitHub evidence and feature a public project, or add your own verified experience below.</span><button type="button" className="text-button" onClick={() => goTo('profile')}>Choose projects</button></div>}
                 <button type="button" className="text-button add-project-link" onClick={() => goTo('profile')}><Plus size={14} />Choose more public projects</button>
               </section>
 
@@ -629,11 +695,11 @@ export default function App() {
               </aside>
 
               <section className="editor-form-panel" aria-labelledby="active-editor-title">
-                <div className="editor-panel-heading"><span className="eyebrow">EDITING {SECTION_TITLES[activeSection].toUpperCase()}</span><h2 id="active-editor-title">{SECTION_TITLES[activeSection]}</h2><p>{activeSection === 'skills' ? 'Skills found in metadata are labeled GitHub-backed. Add only skills you can stand behind.' : activeSection === 'projects' ? 'These bullets describe GitHub-visible metadata. Edit them into accurate, specific wording you can support.' : activeSection === 'experience' || activeSection === 'education' || activeSection === 'certifications' ? 'This section contains only details you added. Cold Coffee has not independently verified them.' : 'Edit the wording, but check that each statement is accurate and personally yours.'}</p></div>
+                <div className="editor-panel-heading"><span className="eyebrow">EDITING {SECTION_TITLES[activeSection].toUpperCase()}</span><h2 id="active-editor-title">{SECTION_TITLES[activeSection]}</h2><p>{activeSection === 'skills' ? 'Skills found in metadata are labeled GitHub-backed. Add only skills you can stand behind.' : activeSection === 'projects' ? 'These bullets describe GitHub-visible metadata. Edit them into accurate, specific wording you can support.' : activeSection === 'experience' || activeSection === 'education' || activeSection === 'certifications' ? 'This section contains only details you added. Resume Enchantment has not independently verified them.' : 'Edit the wording, but check that each statement is accurate and personally yours.'}</p></div>
 
                 {activeSection === 'summary' && <div className="editor-fields"><label className="field"><span>Headline</span><input value={draft.headline} maxLength={100} onChange={(event) => setDraft({ ...draft, headline: event.target.value })} placeholder="e.g. Backend software engineer" /></label><div className="field"><span>Target role <small>from setup · edit there to change direction</small></span><div className="source-value"><Sparkles size={14} />{effectiveRole || targetRole}</div></div><label className="field"><span>Profile summary <small>Generated locally from public GitHub facts and your target role</small></span><textarea rows={7} value={draft.summary} maxLength={1500} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} placeholder="Describe your work and focus in your own words." /></label><div className="provenance-panel"><span className="provenance-badge github-source"><Github size={10} />GitHub-backed</span><span>This starting draft references only your public profile and selected repositories. It contains no invented dates, achievements or metrics.</span></div></div>}
 
-                {activeSection === 'skills' && <div className="editor-fields"><div className="skill-add-row"><label className="field"><span>Add a skill</span><input value={skillInput} maxLength={60} onChange={(event) => setSkillInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); addSkill() } }} placeholder="Type a skill you can confirm" /></label><button className="button-secondary add-skill-button" type="button" onClick={addSkill}><Plus size={15} />Add</button></div>{draft.skills.length === 0 ? <div className="empty-inline"><Sparkles size={16} /><span>No skills yet. Add the ones you can verify from your work.</span></div> : <div className="editable-skills-list">{draft.skills.map((skill, index) => { const evidence = matchingSkillEvidence(skill); return <div className="editable-skill-row" key={`${index}-${skill}`}><span className="skill-drag-handle" aria-hidden="true">⋮⋮</span><div className="editable-skill-copy"><strong>{skill}</strong><span className={`provenance-badge ${evidence ? 'github-source' : 'user-source'}`}>{evidence ? <><Github size={10} />GitHub evidence</> : 'You added'}</span></div><div className="skill-controls"><IconButton label={`Move ${skill} up`} onClick={() => moveSkill(index, -1)}><ArrowUp size={14} /></IconButton><IconButton label={`Move ${skill} down`} onClick={() => moveSkill(index, 1)}><ArrowDown size={14} /></IconButton><IconButton label={`Remove ${skill}`} onClick={() => { if (draft) { setDraft({ ...draft, skills: draft.skills.filter((_, itemIndex) => itemIndex !== index) }); addToast('Skill removed.', 'info') } }}><X size={14} /></IconButton></div></div> })}</div>}<p className="editor-helper">Found from repository language maps, topics, descriptions and available README text. If you add a skill yourself, it is clearly marked until you choose to include it.</p></div>}
+                {activeSection === 'skills' && <div className="editor-fields"><div className="skill-add-row"><label className="field"><span>Add a skill</span><input value={skillInput} maxLength={60} onChange={(event) => setSkillInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); addSkill() } }} placeholder="Type a skill you can confirm" /></label><button className="button-secondary add-skill-button" type="button" onClick={addSkill}><Plus size={15} />Add</button></div>{draft.skills.length === 0 ? <div className="empty-inline"><Sparkles size={16} /><span>No skills yet. Add the ones you can verify from your work.</span></div> : <div className="editable-skills-list">{draft.skills.map((skill, index) => { const evidence = matchingSkillEvidence(skill); return <div className="editable-skill-row" key={`${index}-${skill}`}><span className="skill-drag-handle" aria-hidden="true">⋮⋮</span><div className="editable-skill-copy"><strong><TechLogo name={skill} size={14} />{skill}</strong><span className={`provenance-badge ${evidence ? 'github-source' : 'user-source'}`}>{evidence ? <><Github size={10} />GitHub evidence</> : 'You added'}</span></div><div className="skill-controls"><IconButton label={`Move ${skill} up`} onClick={() => moveSkill(index, -1)}><ArrowUp size={14} /></IconButton><IconButton label={`Move ${skill} down`} onClick={() => moveSkill(index, 1)}><ArrowDown size={14} /></IconButton><IconButton label={`Remove ${skill}`} onClick={() => { if (draft) { setDraft({ ...draft, skills: draft.skills.filter((_, itemIndex) => itemIndex !== index) }); addToast('Skill removed.', 'info') } }}><X size={14} /></IconButton></div></div> })}</div>}<p className="editor-helper">Found from repository language maps, topics, descriptions and available README text. If you add a skill yourself, it is clearly marked until you choose to include it.</p></div>}
 
                 {activeSection === 'projects' && <div className="editor-fields">{draft.projects.length === 0 ? <div className="empty-inline"><Github size={16} /><span>No GitHub projects are included right now.</span><button type="button" className="text-button" onClick={() => goTo('profile')}>Select repositories</button></div> : draft.projects.map((project, projectIndex) => <fieldset className="project-editor-card" key={project.id}><legend className="sr-only">Project {projectIndex + 1}: {project.repoName}</legend><div className="project-editor-top"><span className="provenance-badge github-source"><Github size={10} />GitHub-backed · <a href={project.url} target="_blank" rel="noreferrer">source repo <ExternalLink size={10} /></a></span><button className="text-button remove-project" type="button" onClick={() => removeProject(project.id)}><X size={13} />Remove</button></div><label className="field"><span>Project name</span><input value={project.repoName} maxLength={100} onChange={(event) => updateProject(project.id, { repoName: event.target.value })} /></label><label className="field"><span>Project description</span><textarea rows={2} maxLength={500} value={project.description} onChange={(event) => updateProject(project.id, { description: event.target.value })} placeholder="Add an accurate one-sentence description." /></label>{project.language && <p className="project-fact-line"><Github size={12} />GitHub lists {project.language} as the primary language.</p>}<div className="bullet-editor-label"><span>Project details / bullets</span><span>Check each line before using it.</span></div>{project.bullets.map((bullet, index) => <div className="bullet-row" key={`${project.id}-${index}`}><span className="bullet-handle" aria-hidden="true">•</span><textarea rows={2} value={bullet} maxLength={500} onChange={(event) => updateProjectBullet(project.id, index, event.target.value)} aria-label={`Bullet ${index + 1} for ${project.repoName}`} /><div className="bullet-controls"><IconButton label={`Move bullet ${index + 1} up`} onClick={() => reorderProjectBullet(project.id, index, -1)}><ArrowUp size={13} /></IconButton><IconButton label={`Move bullet ${index + 1} down`} onClick={() => reorderProjectBullet(project.id, index, 1)}><ArrowDown size={13} /></IconButton><IconButton label={`Remove bullet ${index + 1}`} onClick={() => removeProjectBullet(project.id, index)}><X size={13} /></IconButton></div></div>)}<button type="button" className="text-button add-bullet-button" onClick={() => addProjectBullet(project.id)}><Plus size={13} />Add a bullet</button></fieldset>)}</div>}
 
@@ -654,7 +720,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="app-footer"><div className="page-width"><span>cold coffee<span className="brand-period">.</span></span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
+      <footer className="app-footer"><div className="page-width"><span className="app-footer-brand"><img src="/logo.svg" alt="" width={18} height={16} />Resume Enchantment</span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
 
       <div className="pointer-events-none fixed bottom-5 right-5 z-40 md:inset-x-0 md:flex md:justify-center print:hidden">
         <FloatingDock items={dockItems} />

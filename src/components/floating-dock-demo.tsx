@@ -40,7 +40,7 @@ export default function FloatingDockDemo() {
       href: "#evidence",
     },
     {
-      title: "Cold Coffee",
+      title: "Resume Enchantment",
       icon: (
         <span className="flex h-full w-full items-center justify-center font-mono text-[11px] font-semibold tracking-tight text-[var(--cc-ink)] dark:text-neutral-100">
           CC

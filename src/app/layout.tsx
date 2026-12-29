@@ -18,17 +18,31 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Cold Coffee — Your GitHub has a story. Make it a resume.',
-  description: 'Turn public projects and repository evidence into a resume draft you can review, edit, and stand behind.',
+  title: 'Resume Enchantment — Your GitHub has a story. Make it a resume.',
+  description: 'Turn public GitHub projects and repository evidence into a resume draft you can review, edit, and stand behind.',
+  applicationName: 'Resume Enchantment',
+  openGraph: {
+    title: 'Resume Enchantment — Your GitHub has a story. Make it a resume.',
+    description: 'Turn your real projects into a professional resume, backed by the work you have actually done.',
+    type: 'website',
+    siteName: 'Resume Enchantment',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Resume Enchantment',
+    description: 'Your GitHub has a story. Make it your resume.',
+  },
 }
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',
+  width: 'device-width',
+  initialScale: 1,
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} bg-[var(--cc-paper)]`}>
       <body>{children}</body>
     </html>
   )
