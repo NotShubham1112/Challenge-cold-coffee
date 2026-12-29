@@ -10,7 +10,6 @@ import { LandingSections } from './components/LandingSections'
 import { LandingStage } from './components/landing/LandingStage'
 import { PixelWord } from './components/landing/PixelWord'
 import { STACK_STRIP, TechLogo } from './components/TechLogo'
-import { Dither } from './components/ui/dither'
 import RepoExplorer, { type RepoFilters } from './components/RepoExplorer'
 import ResumePreview from './components/ResumePreview'
 import ResumeSheetScale from './components/ResumeSheetScale'
@@ -39,7 +38,6 @@ const TEMPLATE_TITLES: Record<ResumeTemplate, { title: string; detail: string }>
   technical: { title: 'Technical Minimal', detail: 'Compact · editorial' },
 }
 const BLANK_FILTERS: RepoFilters = { search: '', language: '', sort: 'updated', showForks: true }
-const STAGE_DITHER = ['var(--dither-accent-low)', 'var(--dither-accent-mid)', 'var(--dither-accent-high)'] as const
 
 function initials(name: string): string {
   return name.split(/\s+/).map((word) => word[0]).join('').slice(0, 2).toUpperCase()
@@ -532,18 +530,7 @@ export default function App() {
               </div>
 
               <div className="hero-preview">
-                <div className="hero-preview-frame">
-                  <Dither
-                    pattern="horizon"
-                    colors={STAGE_DITHER}
-                    dotSize={1}
-                    intensity={0.5}
-                    speed={0}
-                    interactive={false}
-                    className="hero-preview-dither"
-                  />
-                  <LandingStage />
-                </div>
+                <LandingStage />
                 <p className="stage-caption">Illustrative preview. Your own repositories, evidence and resume appear here.</p>
               </div>
 

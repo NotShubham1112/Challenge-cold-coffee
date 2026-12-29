@@ -1,95 +1,68 @@
-import { CheckCircle2, FileText, Github, LockKeyhole } from "lucide-react";
-
 import { TechLogo } from "@/components/TechLogo";
 
 const EXAMPLE_REPOS = [
-  { name: "query-engine", language: "TypeScript", meta: "README + topics" },
-  { name: "schema-migrator", language: "Go", meta: "Language bytes" },
-  { name: "trace-viewer", language: "Rust", meta: "Repository metadata" },
+  { name: "query-engine", language: "TypeScript", line: "Query planner and execution engine." },
+  { name: "schema-migrator", language: "Go", line: "Generates and verifies schema migrations." },
+  { name: "trace-viewer", language: "Rust", line: "Terminal viewer for distributed traces." },
 ];
 
 const EXAMPLE_SKILLS = ["TypeScript", "Go", "Rust", "React"];
 
 /**
- * The hero preview: an app window showing public GitHub evidence on one side
- * and the resume built from it on the other.
+ * The hero preview: public GitHub projects on the left, the resume they
+ * become on the right, separated by a single rule on plain paper.
  */
 export function LandingStage() {
   return (
-    <div className="landing-stage">
-      <div className="stage-chrome" aria-hidden="true">
-        <span className="stage-dots"><i /><i /><i /></span>
-        <span className="stage-url">
-          <LockKeyhole size={11} />
-          resumeenchantment.app
-          <span className="stage-url-path">/review</span>
-        </span>
-      </div>
-
+    <div
+      className="landing-stage"
+      role="img"
+      aria-label="Illustrative preview: public GitHub repositories on the left, and the resume document built from them on the right."
+    >
       <div className="landing-stage-inner">
-        <figure className="stage-card stage-card-source">
-          <figcaption className="stage-card-head">
-            <Github size={13} aria-hidden="true" />
-            <span>GitHub profile</span>
-            <span className="stage-card-flag">Public</span>
-          </figcaption>
-          <p className="stage-card-title">Your projects</p>
-          <p className="stage-card-sub">Repositories, code and languages.</p>
+        <div className="stage-source">
+          <p className="stage-heading">Public repositories</p>
           <ul className="stage-repo-list">
             {EXAMPLE_REPOS.map((repo) => (
               <li key={repo.name}>
                 <span className="stage-repo-name">{repo.name}</span>
-                <span className="stage-repo-meta">
+                <span className="stage-repo-lang">
                   <TechLogo name={repo.language} size={13} />
                   {repo.language}
                 </span>
               </li>
             ))}
           </ul>
-          <dl className="stage-card-facts">
-            <div>
-              <dt>Project evidence</dt>
-              <dd>README, topics, metadata</dd>
-            </div>
-            <div>
-              <dt>Technical skills</dt>
-              <dd>Only where your work supports it</dd>
-            </div>
-          </dl>
-        </figure>
+        </div>
 
-        <figure className="stage-card stage-card-resume">
-          <figcaption className="stage-card-head">
-            <FileText size={13} aria-hidden="true" />
-            <span>Resume preview</span>
-            <span className="stage-card-flag">Selectable text</span>
-          </figcaption>
-          <p className="stage-card-title">Your resume</p>
-          <div className="stage-paper">
-            <p className="stage-paper-role">Software Engineer</p>
-            <div className="stage-paper-block">
-              <p className="stage-paper-label">Selected projects</p>
-              <span className="stage-paper-line wide" />
-              <span className="stage-paper-line" />
-              <span className="stage-paper-line short" />
-            </div>
-            <div className="stage-paper-block">
-              <p className="stage-paper-label">Skills and achievements</p>
-              <div className="stage-paper-tags">
-                {EXAMPLE_SKILLS.map((skill) => (
-                  <span key={skill}>
-                    <TechLogo name={skill} size={11} />
-                    {skill}
-                  </span>
+        <div className="stage-doc">
+          <article className="stage-doc-sheet">
+            <header className="stage-doc-head">
+              <p className="stage-doc-role">Software Engineer</p>
+              <p className="stage-doc-meta">github.com/you</p>
+            </header>
+
+            <section className="stage-doc-block">
+              <p className="stage-doc-label">Projects</p>
+              <ul className="stage-doc-list">
+                {EXAMPLE_REPOS.map((repo) => (
+                  <li key={repo.name}>
+                    <div className="stage-doc-row">
+                      <span className="stage-doc-name">{repo.name}</span>
+                      <span className="stage-doc-lang">{repo.language}</span>
+                    </div>
+                    <p className="stage-doc-line">{repo.line}</p>
+                  </li>
                 ))}
-              </div>
-            </div>
-            <p className="stage-paper-source">
-              <CheckCircle2 size={11} aria-hidden="true" />
-              Every line stays editable
-            </p>
-          </div>
-        </figure>
+              </ul>
+            </section>
+
+            <section className="stage-doc-block">
+              <p className="stage-doc-label">Skills</p>
+              <p className="stage-doc-skills">{EXAMPLE_SKILLS.join(" · ")}</p>
+            </section>
+          </article>
+        </div>
       </div>
     </div>
   );
