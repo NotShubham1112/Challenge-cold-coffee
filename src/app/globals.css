@@ -780,7 +780,7 @@ a { color: inherit; }
 .site-footer-inner { padding-top: clamp(36px, 4vw, 56px); }
 .site-footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); }
 .site-footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #fafafa; font-size: 0.9375rem; font-weight: 600; letter-spacing: -.02em; }
-.site-footer-brand img { display: block; width: 24px; height: 21px; }
+.site-footer-brand img { display: block; width: 24px; height: 21px; filter: invert(1); }
 .site-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
 .site-footer-links a { color: #a3a3a3; font-size: var(--type-body-sm); text-decoration: none; transition: color var(--motion-fast) var(--ease-standard); }
 .site-footer-links a:hover { color: #ffffff; }
