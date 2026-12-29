@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ArrowDownUp, Check, ChevronDown, ChevronUp, Code2, ExternalLink, GitFork, Search, Sparkles, Star } from 'lucide-react'
 import type { GithubAnalysis, GitHubRepository } from '../lib/github'
+import { TechLogo } from './TechLogo'
 
 export type RepoFilters = {
   search: string
@@ -121,7 +122,7 @@ export default function RepoExplorer({ analysis, selected, filters, onSelectedCh
                   </div>
                   <p className="repo-description">{repo.description || <span className="muted-italic">No description provided.</span>}</p>
                   <div className="repo-meta">
-                    {repo.language && <span><i className="language-dot" />{repo.language}</span>}
+                    {repo.language && <span><TechLogo name={repo.language} size={14} />{repo.language}</span>}
                     <span><Star size={13} aria-hidden="true" />{repo.stargazers_count}</span>
                     <span><GitFork size={13} aria-hidden="true" />{repo.forks_count}</span>
                     <span className="updated-date">{formatUpdated(repo.updated_at)}</span>
