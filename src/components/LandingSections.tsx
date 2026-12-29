@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { TechLogo } from "@/components/TechLogo";
+import { Cover } from "@/components/ui/cover";
 
 const STEPS = [
   {
@@ -312,9 +313,10 @@ export function LandingSections({ onStart }: { onStart: () => void }) {
       {/* Closing CTA */}
       <section aria-labelledby="close-heading" className="m-section m-close-section page-width">
         <div className="m-close-center">
-          <h2 id="close-heading" className="m-title-xl">
-            Make your work speak.
-          </h2>
+          {/* Heading rendered as a div because Cover renders a block element inside it. */}
+          <div id="close-heading" role="heading" aria-level={2} className="m-title-xl">
+            Make your <Cover>work speak.</Cover>
+          </div>
           <p className="m-lede-center">
             Your next resume starts with what you&apos;ve already built.
           </p>

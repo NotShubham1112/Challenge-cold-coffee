@@ -97,10 +97,10 @@ const FloatingDockMobile = ({
                     title={item.title}
                     aria-current={item.active ? "step" : undefined}
                     className={cn(
-                      "flex h-10 w-10 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)]",
+                      "flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)]",
                       item.active
-                        ? "border-violet-600 bg-violet-600 text-white dark:border-violet-400 dark:bg-violet-500 dark:text-white"
-                        : "border-violet-200 bg-[var(--cc-paper)] text-[var(--cc-ink)] hover:border-violet-300 hover:bg-violet-50 dark:border-violet-900/70 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-violet-700 dark:hover:bg-neutral-800",
+                        ? "bg-violet-600 text-white dark:bg-violet-500 dark:text-white"
+                        : "bg-violet-50 text-[var(--cc-ink)] hover:bg-violet-100 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700",
                       item.disabled && "cursor-not-allowed opacity-40",
                     )}
                   >
@@ -111,7 +111,7 @@ const FloatingDockMobile = ({
                     href={item.href}
                     aria-label={item.title}
                     title={item.title}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--cc-line-strong)] bg-[var(--cc-paper)] text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--cc-surface-hover)] text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-line-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)] dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
                   >
                     <div className="h-4 w-4">{item.icon}</div>
                   </a>
@@ -126,7 +126,7 @@ const FloatingDockMobile = ({
         onClick={() => setOpen(!open)}
         aria-label={open ? "Close navigation dock" : "Open navigation dock"}
         aria-expanded={open}
-        className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-violet-300/80 bg-[var(--cc-paper)] text-[var(--cc-ink)] transition-colors hover:border-violet-400 hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:border-violet-800/80 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
+        className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-violet-50 text-[var(--cc-ink)] transition-colors hover:bg-violet-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
       >
         <Dither
           pattern="waves"
@@ -158,7 +158,7 @@ const FloatingDockDesktop = ({
       onMouseMove={(e) => mouseX.set(e.clientX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "pointer-events-auto relative mx-auto hidden h-16 items-end gap-3 rounded-2xl border border-violet-200/90 bg-[var(--cc-paper)] px-4 pb-3 shadow-[var(--shadow-menu)] md:flex dark:border-violet-900/70 dark:bg-neutral-950",
+        "pointer-events-auto relative mx-auto hidden h-16 items-end gap-3 rounded-2xl bg-[var(--cc-paper)] px-4 pb-3 shadow-[0_22px_48px_-24px_rgba(20,20,20,0.45)] md:flex dark:bg-neutral-950",
         className,
       )}
     >
@@ -242,10 +242,10 @@ function IconContainer({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={cn(
-        "relative flex aspect-square items-center justify-center rounded-full border transition-colors",
+        "relative flex aspect-square items-center justify-center rounded-full transition-colors",
         active
-          ? "border-violet-600 bg-violet-600 text-white dark:border-violet-400 dark:bg-violet-500 dark:text-white"
-          : "border-violet-200/90 bg-white/95 text-[var(--cc-ink)] hover:border-violet-400 hover:bg-violet-50 dark:border-violet-900/70 dark:bg-neutral-900/95 dark:text-neutral-100 dark:hover:border-violet-700 dark:hover:bg-neutral-800",
+          ? "bg-violet-600 text-white dark:bg-violet-500 dark:text-white"
+          : "bg-violet-50 text-[var(--cc-ink)] hover:bg-violet-100 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700",
         disabled && "cursor-not-allowed opacity-40",
       )}
     >
@@ -268,7 +268,7 @@ function IconContainer({
                 : { opacity: 0, y: 2, x: "-50%" }
             }
             transition={shouldReduceMotion ? { duration: 0.12 } : undefined}
-            className="pointer-events-none absolute -top-8 left-1/2 w-fit rounded-[5px] border border-violet-700 bg-violet-950 px-2 py-0.5 text-xs font-medium whitespace-pre text-violet-50 dark:border-violet-400 dark:bg-violet-100 dark:text-violet-950"
+            className="pointer-events-none absolute -top-8 left-1/2 w-fit rounded-[5px] bg-violet-950 px-2 py-0.5 text-xs font-medium whitespace-pre text-violet-50 dark:bg-violet-100 dark:text-violet-950"
           >
             {title}
           </motion.div>
