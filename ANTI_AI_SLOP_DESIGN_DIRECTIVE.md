@@ -1,121 +1,59 @@
 # Cold Coffee — Anti-AI-Slop Design Directive
 
-> **Purpose:** A mandatory visual-quality gate for every UI implementation. This document supplements `BRAND_KIT_HYBRID.md`; it does not replace its tokens or specifications.
+> Mandatory quality companion to [BRAND_KIT.md](./BRAND_KIT.md). The brand kit is authoritative for tokens, Dither usage, typography, layout and components. This file defines the quality gate; it must not establish a competing visual system.
 
 ## 1. Design mandate
+Build a distinctive, production-grade developer product—not a generic AI SaaS template. The target is Mobbin-level visual craft combined with Cold Coffee's monochrome Dither identity. Every screen must feel deliberate, legible and coherent.
 
-You are not designing another AI SaaS template. You are designing a real software product that should look like it was crafted by an experienced product design team.
-
-The visual quality bar is high. Every screen, component, interaction, spacing decision and typographic choice must feel intentional.
-
-Use Mobbin as a reference for visual discipline, not as a source to copy. Follow `BRAND_KIT_HYBRID.md` as the authoritative design system.
-
-## 2. Prohibited generic AI aesthetics
-
+## 2. Prohibited patterns
 Do not use:
-- Purple-blue gradients, neon accents, glowing borders or blurred background blobs.
-- Glassmorphism, floating gradient orbs or colored shadows.
-- Excessive rounded cards, generic dashboard grids or nested cards without a functional reason.
-- Random decorative illustrations, emoji as interface icons or unnecessary sparkles/AI symbols.
-- Oversized marketing typography without purpose.
-- Artificial shadows on every element or gradient-filled buttons.
-- Arbitrary pill-shaped controls, excessive whitespace or excessive padding.
-- Fake terminal windows, fake analytics, invented statistics or generic AI-generated copy.
-- Unnecessary animations or decoration that does not communicate information.
+- Purple/blue gradients, neon, glow, glassmorphism or colored blur blobs.
+- Colorful particle fields, random 3D objects, emoji icons or AI sparkles.
+- Dither behind every section, behind forms, inside repository rows or in resume documents.
+- Excessive cards, nested cards, dashboard-card grids or arbitrary pills.
+- Giant headlines that push the product action out of the first viewport.
+- Excessive whitespace, oversized padding or tiny metadata used to squeeze content.
+- Fake testimonials, fake logos, fake statistics, fake GitHub activity or fake resume data.
+- Decorative animation, parallax, perpetual motion or effects that reduce performance.
+- Screenshot-based resume PDFs or decorative resume backgrounds.
 
-If an element exists only to make the interface look more impressive, remove it.
+## 3. Visual identity
+Follow BRAND_KIT.md exactly: white/warm-white surfaces, near-black typography, selective monochrome Dither, strong typography, precise alignment, quiet borders and restrained elevation. Use real product screenshots and real evidence as the primary product storytelling. Dither is a texture layer, not a replacement for information, hierarchy or content. Keep important copy and controls on clean, high-contrast surfaces.
 
-## 3. Recognizable visual identity
+## 4. Product UX
+- Every screen must make location, purpose, relevant information and next action immediately clear.
+- Keep GitHub evidence provenance visible and honest.
+- Keep repository discovery scannable; do not turn it into decorative cards.
+- Use progressive disclosure for long setup flows.
+- Keep editor and resume preview usable at all supported widths.
+- Mobile editing must provide a practical way to switch between editing and previewing.
+- Preserve all working API integrations and product behavior.
+- Treat the resume as a professional, ATS-conscious document.
 
-Prioritize:
-- The restrained monochromatic palette defined in the hybrid brand kit.
-- Strong typographic hierarchy.
-- Precise alignment and a consistent spacing rhythm.
-- Carefully controlled contrast.
-- Subtle surface differentiation and purposeful dividers.
-- Compact, information-dense layouts where appropriate.
-- Clear visual grouping and consistent component geometry.
+## 5. Engineering and interaction
+- Use Next.js App Router, TypeScript, Tailwind CSS v4 and shadcn/ui consistently.
+- Prefer Server Components; isolate browser/canvas interactions in small Client Components.
+- Every control must work and support keyboard, focus-visible, disabled, loading, success and error states as applicable.
+- Respect reduced motion. Dither should default to static and decorative.
+- Do not let effects intercept pointer input or create inaccessible contrast.
+- Refactor owning components instead of accumulating CSS overrides.
+- Never expose secrets or privileged keys in client code.
 
-Use whitespace as a layout tool, not as a substitute for design. The interface should feel calm, confident, precise and premium.
-
-## 4. Typography carries the design
-
-- Establish clear display, heading, body, label and metadata styles.
-- Control font sizes, weights, line heights and letter spacing.
-- Avoid oversized text everywhere and excessive font-weight variation.
-- Keep line lengths readable.
-- Use typography to establish hierarchy instead of colored boxes.
-- Maintain consistent text alignment.
-- Every heading must have a clear purpose.
-
-## 5. Design real interfaces, not collections of cards
-
-Do not place every section inside a card. Use layout primitives appropriately:
-- Editorial content sections.
-- Structured rows.
-- Subtle dividers.
-- Grouped controls.
-- Well-defined columns.
-- Document-like layouts.
-- Contextual sidebars.
-- Clear navigation hierarchy.
-
-Cards are for content that genuinely needs separation. Do not put a card inside another card without a strong functional reason.
-
-## 6. Interactions must feel engineered
-
-Implement deliberate hover states, clear focus states, proper disabled states, meaningful loading indicators, helpful validation, restrained transitions, predictable keyboard navigation and consistent feedback.
-
-No interaction should feel unfinished or accidental. Avoid animations that exist only for decoration.
-
-## 7. Sweat the small details
-
-Review every screen at actual display size. Inspect and correct:
-- Baseline alignment, button/input heights and icon sizing.
-- Text wrapping and section spacing.
-- Border consistency and column proportions.
-- Navigation alignment, modal positioning and dropdown behavior.
-- Responsive transitions and document pagination.
-
-No overlapping text, clipped content, awkward wrapping or inconsistent margins.
-
-## 8. Resume is a professional document
-
-Treat the resume as the final product, not a decorative preview. It must have excellent typographic hierarchy, professional information density, consistent alignment, proper margins, clear section separation, balanced page composition and predictable pagination.
-
-Avoid website-style cards, gradients, excessive icons and unnecessary visual elements in the exported resume.
-
-## 9. Visual QA is mandatory
-
+## 6. Visual QA — mandatory
 For every major screen:
-1. Capture a screenshot.
-2. Inspect at desktop resolution.
-3. Inspect at mobile resolution.
-4. Identify visual defects.
-5. Fix them.
-6. Capture and inspect the updated screenshot.
-7. Repeat until the design is coherent.
+1. Capture desktop and mobile screenshots.
+2. Inspect actual browser rendering, not only source code.
+3. Check 1440×900, 1280×800, 768×1024, 390×844 and 320×740.
+4. Check text hierarchy, alignment, spacing, clipping, overflow and contrast.
+5. Check Dither fallback, performance, reduced motion and legibility.
+6. Check keyboard navigation and accessible names.
+7. Inspect resume preview and actual print/PDF output separately.
+8. Fix defects and recapture screenshots.
 
-Compare the actual result against the hybrid brand kit and Mobbin's visual quality benchmark. Do not claim visual QA was completed unless screenshots were actually inspected.
+## 7. Five-second test
+A first-time user should immediately understand what Cold Coffee does, what evidence it uses and how to start. On every workflow screen, users should know what information matters and what action comes next.
 
-## 10. Five-second usability test
+## 8. Final acceptance
+Do not declare completion unless the design follows BRAND_KIT.md, Dither is selective/monochrome/performance-conscious, existing functionality and API integrations remain intact, responsive layouts and accessibility have been inspected, typecheck/tests/build pass, and the complete GitHub → evidence → setup → editor → PDF flow has been exercised.
 
-A person unfamiliar with the product should immediately understand where they are, what the page does, what information matters and what action to take next. If the interface requires excessive explanation, simplify it.
-
-## 11. Final acceptance test
-
-Before declaring completion, ask:
-- Does this look like a real, established software product?
-- Does it have a recognizable visual identity?
-- Is every element intentional?
-- Is the hierarchy immediately understandable?
-- Is the interface visually balanced?
-- Does it avoid generic AI SaaS conventions?
-- Does it remain excellent on mobile?
-- Does the actual PDF output meet professional standards?
-
-If any answer is no, continue refining.
-
-**The goal is not to make the application look futuristic, flashy or AI-generated. The goal is to make it exceptionally well-designed, credible, mature and production-ready.**
-
-When in doubt, remove visual noise rather than adding decoration. No new component should be added just to fill space; every component must justify its existence through usability, information hierarchy or functionality.
+When in doubt, remove visual noise. Do not add effects to fill space.
