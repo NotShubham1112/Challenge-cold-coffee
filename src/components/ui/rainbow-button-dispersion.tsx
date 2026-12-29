@@ -230,7 +230,7 @@ export function RainbowButtonDispersion({
       >
         <canvas
           ref={prism}
-          className="peer absolute max-w-none"
+          className="peer pointer-events-none absolute max-w-none"
           style={{
             inset: -margin - 1,
             width: `calc(100% + ${2 * margin + 2}px)`,

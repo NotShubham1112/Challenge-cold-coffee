@@ -7,20 +7,15 @@
 /* ==========================================================================
    Saans — the primary display/UI face, per the Mobbin reference.
 
-   Saans is a licensed Displaay typeface, so no binaries are vendored here.
-   These rules resolve whatever Saans build is installed on the machine, and
-   keep its variable weight axis available for the 652 semi-bold display
-   weight. When the licensed files land in /public/fonts, add:
-
-     src: url("/fonts/Saans-Variable.woff2") format("woff2-variations");
-
-   ahead of the local() sources below. Until then Geist renders the interface
-   with the same metrics-driven hierarchy.
+   Saans is a licensed Displaay typeface. The shared web font belongs at
+   /public/fonts/Saans-Variable.woff2 so every device can use the same face.
+   Keep the variable weight axis available for the 652 display weight.
    ========================================================================== */
 
 @font-face {
   font-family: "Saans";
-  src: local("Saans Variable"), local("Saans-Variable"), local("Saans"),
+  src: url("/fonts/Saans-Variable.woff2") format("woff2"),
+       local("Saans Variable"), local("Saans-Variable"), local("Saans"),
        local("Saans Text"), local("Saans Collection");
   font-weight: 300 900;
   font-style: normal;
@@ -1884,11 +1879,13 @@ a { color: inherit; }
   .landing-hero { padding-top: var(--space-6); padding-bottom: var(--space-12); }
   .hero-inline-mark { width: .78em; }
   .landing-lede { font-size: 1rem; }
-  .username-input-wrap { flex-wrap: wrap; gap: var(--space-2); padding: 8px; border-radius: 22px; }
+  .username-input-wrap { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-2); row-gap: var(--space-1); padding: 8px; border-radius: 16px; }
   .username-prefix { padding-left: var(--space-2); }
-  .username-input-wrap input { flex: 1 1 100%; width: 100%; min-width: 0; min-height: 44px; padding-inline: var(--space-2); }
+  .username-input-wrap input { width: 100%; min-width: 0; min-height: 48px; padding-inline: var(--space-2); }
   .username-input-wrap > button,
-  .username-input-wrap > [type="submit"] { width: 100%; justify-content: center; }
+  .username-input-wrap > [type="submit"] { grid-column: 1 / -1; width: 100%; justify-content: center; }
+  .landing-hero-inner .field-hint,
+  .landing-hero-inner .field-error { justify-content: flex-start; text-align: left; }
   .landing-stage-inner { grid-template-columns: minmax(0, 1fr); }
   .stage-source { padding: 0 0 var(--space-6); }
   .stage-doc { padding: var(--space-6) 0 0; }

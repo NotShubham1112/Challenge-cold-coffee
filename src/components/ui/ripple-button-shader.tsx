@@ -24,6 +24,7 @@ export interface RippleButtonShaderProps extends React.ComponentPropsWithoutRef<
   shader: string
   rippleColor?: string
   duration?: string
+  labelContrast?: boolean
 }
 
 function toMilliseconds(duration: string) {
@@ -122,6 +123,7 @@ vec3 normal(vec2 p, float bevel, float lift) {
 `
 
 const MAIN = `
+uniform float u_label_contrast;
 void main() {
   vec2 p = vec2(gl_FragCoord.x, size.y * u_density - gl_FragCoord.y) / u_density;
   vec3 c = max(surface(p), 0.);
@@ -132,7 +134,7 @@ void main() {
   } else {
     linear = mix(linear, vec3(1), clamp(((u_ink + .05) * 4.9 - .05 - light) / max(1. - light, 1e-4), 0., 1.));
   }
-  u_color = vec4(mix(min(c, 1.), pow(min(linear, 1.), vec3(1. / 2.2)), label(p)), 1);
+  u_color = vec4(mix(min(c, 1.), pow(min(linear, 1.), vec3(1. / 2.2)), label(p) * u_label_contrast), 1);
 }`
 
 type Program = {
@@ -146,6 +148,7 @@ type Frame = {
   radius: number
   label: [number, number, number, number]
   ink: number
+  labelContrast: number
   taps: Float32Array
 }
 
@@ -208,7 +211,7 @@ function createRenderer() {
       return null
     }
     const uniforms: Program["uniforms"] = {}
-    for (const name of ["size", "u_density", "u_radius", "u_label", "u_ink", "u_taps"]) {
+    for (const name of ["size", "u_density", "u_radius", "u_label", "u_ink", "u_label_contrast", "u_taps"]) {
       uniforms[name] = gl.getUniformLocation(program, name)
     }
     return { program, uniforms }
@@ -241,6 +244,7 @@ function createRenderer() {
       gl.uniform1f(uniforms.u_radius, frame.radius)
       gl.uniform4fv(uniforms.u_label, frame.label)
       gl.uniform1f(uniforms.u_ink, frame.ink)
+      gl.uniform1f(uniforms.u_label_contrast, frame.labelContrast)
       gl.uniform4fv(uniforms.u_taps, frame.taps)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       const top = canvas.height - height
@@ -286,7 +290,8 @@ type Tap = {
 function createSurface(
   button: HTMLButtonElement,
   shader: string,
-  duration: string
+  duration: string,
+  labelContrast: boolean
 ) {
   const label = button.firstElementChild
   const canvas = document.createElement("canvas")
@@ -334,6 +339,7 @@ function createSurface(
         Math.max(label.offsetHeight / 2 - 3, 0),
       ],
       ink: luminance(style.color),
+      labelContrast: labelContrast ? 1 : 0,
     }
     const pixels = [Math.round(width * density), Math.round(height * density)]
     if (canvas.width !== pixels[0] || canvas.height !== pixels[1]) {
@@ -473,7 +479,14 @@ export const RippleButtonShader = React.forwardRef<
   RippleButtonShaderProps
 >(
   (
-    { shader, rippleColor = "#ffffff", duration = "600ms", onClick, ...props },
+    {
+      shader,
+      rippleColor = "#ffffff",
+      duration = "600ms",
+      labelContrast = true,
+      onClick,
+      ...props
+    },
     ref
   ) => {
     const buttonRef = useRef<HTMLButtonElement>(null)
@@ -486,13 +499,13 @@ export const RippleButtonShader = React.forwardRef<
       if (!buttonRef.current) {
         return
       }
-      const surface = createSurface(buttonRef.current, shader, duration)
+      const surface = createSurface(buttonRef.current, shader, duration, labelContrast)
       surfaceRef.current = surface
       return () => {
         surfaceRef.current = null
         surface?.destroy()
       }
-    }, [shader, duration])
+    }, [shader, duration, labelContrast])
 
     const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
       setPainted(surfaceRef.current?.ripple(event) ?? false)

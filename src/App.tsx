@@ -498,12 +498,6 @@ export default function App() {
         {screen === 'landing' && (
           <>
             <header className="site-header page-width">
-              <RippleButtonShaderPrism
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
-                  document.getElementById('github-username')?.focus()
-                }}
-              />
               <a
                 className="site-brand"
                 href="#landing-title"
@@ -513,6 +507,12 @@ export default function App() {
                 <img src="/logo.svg" alt="" width={24} height={21} />
                 Resume Enchantment
               </a>
+              <RippleButtonShaderPrism
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  document.getElementById('github-username')?.focus()
+                }}
+              />
             </header>
 
             <section className="landing-hero page-width" aria-labelledby="landing-title">
@@ -533,10 +533,10 @@ export default function App() {
                   <label htmlFor="github-username" className="sr-only">GitHub username</label>
                   <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
                     <span className="username-prefix" aria-hidden="true">github.com /</span>
-                    <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="Enter your GitHub username" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
+                    <input id="github-username" name="github-username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="go" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="GitHub username" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
                     <RainbowButtonDispersion type="submit" label="Analyze my GitHub" disabled={analysisLoading} />
                   </div>
-                  {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Free to start · No resume template hunting · Public GitHub data only</p>}
+                  {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Free to start · Public GitHub data only</p>}
                 </form>
                 <p className="api-note hero-note"><CircleHelp size={14} aria-hidden="true" />GitHub’s anonymous API has a usage limit. If it’s reached, we’ll show when you can try again.</p>
               </div>
