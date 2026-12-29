@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, CheckCircle2, CircleHelp, Coffee,
@@ -6,6 +8,7 @@ import {
 } from 'lucide-react'
 import RepoExplorer, { type RepoFilters } from './components/RepoExplorer'
 import ResumePreview from './components/ResumePreview'
+import ResumeSheetScale from './components/ResumeSheetScale'
 import {
   analyzeGithubProfile, formatLanguageShare, GitHubApiError, isValidGithubUsername,
   normalizeUsername, type GithubAnalysis, type SkillEvidence,
@@ -87,17 +90,21 @@ function ProgressHeader({ screen, hasAnalysis, hasDraft, onNavigate }: { screen:
     { id: 'setup', label: 'Shape your resume', completed: hasDraft, enabled: hasAnalysis },
     { id: 'editor', label: 'Review & export', completed: false, enabled: hasDraft },
   ]
-  return <nav className="stepper" aria-label="Resume creation steps">
-    {steps.map((step, index) => {
-      const active = screen === step.id
-      return <div className="stepper-item-wrap" key={step.id}>
-        {index > 0 && <span className={`stepper-connector${steps[index - 1].completed ? ' done' : ''}`} aria-hidden="true" />}
-        <button type="button" className={`stepper-item${active ? ' current' : ''}${step.completed ? ' complete' : ''}`} onClick={() => step.enabled && onNavigate(step.id)} disabled={!step.enabled} aria-current={active ? 'step' : undefined}>
-          <span className="stepper-number">{step.completed && !active ? <Check size={12} aria-hidden="true" /> : `0${index + 1}`}</span><span>{step.label}</span>
-        </button>
-      </div>
-    })}
-  </nav>
+  const currentIndex = Math.max(0, steps.findIndex((step) => step.id === screen))
+  return <>
+    <nav className="stepper" aria-label="Resume creation steps">
+      {steps.map((step, index) => {
+        const active = screen === step.id
+        return <div className="stepper-item-wrap" key={step.id}>
+          {index > 0 && <span className={`stepper-connector${steps[index - 1].completed ? ' done' : ''}`} aria-hidden="true" />}
+          <button type="button" className={`stepper-item${active ? ' current' : ''}${step.completed ? ' complete' : ''}`} onClick={() => step.enabled && onNavigate(step.id)} disabled={!step.enabled} aria-current={active ? 'step' : undefined}>
+            <span className="stepper-number">{step.completed && !active ? <Check size={12} aria-hidden="true" /> : `0${index + 1}`}</span><span>{step.label}</span>
+          </button>
+        </div>
+      })}
+    </nav>
+    <span className="stepper-mobile-current" aria-hidden="true">Step {currentIndex + 1} of 3<span className="stepper-mobile-label"> · {steps[currentIndex].label}</span></span>
+  </>
 }
 
 function getErrorMessage(error: unknown): string {
@@ -408,7 +415,7 @@ export default function App() {
         <div className="topbar-inner">
           <IntroLogo onHome={startOver} />
           <ProgressHeader screen={screen} hasAnalysis={Boolean(analysis)} hasDraft={Boolean(draft)} onNavigate={goTo} />
-          {(screen !== 'landing') && <button type="button" className="topbar-new-button" onClick={startOver}><RotateCcw size={14} aria-hidden="true" /><span>New analysis</span></button>}
+          {(screen !== 'landing') && <button type="button" className="topbar-new-button" onClick={startOver}><RotateCcw size={14} aria-hidden="true" /><span>Start over</span></button>}
         </div>
       </header>
 
@@ -417,16 +424,16 @@ export default function App() {
           <>
             <section className="landing-hero page-width">
               <div className="landing-copy">
-                <p className="eyebrow landing-kicker"><span className="eyebrow-rule" />THE DEVELOPER RESUME, GROUNDED IN PROOF</p>
-                <h1>Make your public<br />work <em>count.</em></h1>
-                <p className="landing-lede">Turn the projects you’ve shipped on GitHub into a clear, role-tailored resume. Your experience stays yours. Every claim stays reviewable.</p>
+                <p className="eyebrow landing-kicker"><span className="eyebrow-rule" />From public work to professional proof</p>
+                <h1>Your GitHub has a story.<br />Make it a <em>resume.</em></h1>
+                <p className="landing-lede">Turn public projects and repository evidence into a resume draft you can review, edit, and stand behind.</p>
                 <form className="username-form" onSubmit={handleUsernameSubmit} noValidate>
-                  <label htmlFor="github-username">Your GitHub username</label>
+                  <label htmlFor="github-username">GitHub username</label>
                   <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
                     <span className="username-prefix" aria-hidden="true">github.com /</span>
                     <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="octocat" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
                     <button type="submit" className="button-primary landing-submit" disabled={analysisLoading}>
-                      <span>Build my resume</span><ArrowRight size={16} aria-hidden="true" />
+                      <span>Analyze profile</span><ArrowRight size={16} aria-hidden="true" />
                     </button>
                   </div>
                   {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Public GitHub data only. No sign-in needed.</p>}
@@ -434,17 +441,17 @@ export default function App() {
                 <p className="api-note"><CircleHelp size={14} aria-hidden="true" />GitHub’s anonymous API has a usage limit. If it’s reached, we’ll show when you can try again.</p>
               </div>
               <aside className="hero-note" aria-label="How Cold Coffee works">
-                <div className="hero-note-top"><span className="hero-note-label">A BETTER KIND OF DRAFT</span><span className="hero-note-index">NO. 01 / 03</span></div>
+                <div className="hero-note-top"><span className="hero-note-label">HOW THE DRAFT IS BUILT</span><span className="hero-note-index">EVIDENCE → DOCUMENT</span></div>
                 <div className="evidence-illustration" aria-hidden="true">
                   <div className="evidence-line"><span className="evidence-node solid" /><span className="evidence-mono">GITHUB / PUBLIC</span><span className="evidence-line-fill" /></div>
                   <div className="evidence-card">
-                    <div className="evidence-card-label"><Github size={14} />SOURCE MATERIAL</div>
+                    <div className="evidence-card-label"><Github size={14} />FOUND ON GITHUB</div>
                     <div className="evidence-bar wide" /><div className="evidence-bar medium" /><div className="evidence-tag-row"><i /><i /><i /></div>
                   </div>
                   <div className="evidence-connector"><span /><span /><span /></div>
-                  <div className="evidence-line"><span className="evidence-node" /><span className="evidence-mono">EVIDENCE / CHECKED</span><span className="evidence-line-fill" /></div>
+                  <div className="evidence-line"><span className="evidence-node" /><span className="evidence-mono">YOU SUPPLIED</span><span className="evidence-line-fill" /></div>
                   <div className="evidence-card resume-mock-card">
-                    <div className="evidence-card-label"><CheckCircle2 size={14} />YOUR RESUME DRAFT</div>
+                    <div className="evidence-card-label"><CheckCircle2 size={14} />DRAFTED FROM EVIDENCE</div>
                     <div className="evidence-bar wide" /><div className="evidence-bar short" /><div className="evidence-rule" /><div className="evidence-bar medium" />
                   </div>
                 </div>
@@ -452,14 +459,14 @@ export default function App() {
               </aside>
             </section>
             <section className="how-it-works page-width" aria-labelledby="how-heading">
-              <div className="how-intro"><p className="eyebrow">THE METHOD</p><h2 id="how-heading">Your work. Your words. Better organized.</h2></div>
+              <div className="how-intro"><p className="eyebrow">How it works</p><h2 id="how-heading">From repository evidence to a resume you can defend.</h2></div>
               <div className="method-steps">
-                <article><span className="method-index">01</span><h3>Start with evidence</h3><p>Profile, repositories, topics, language and README text—not a blank-page guess.</p></article>
-                <article><span className="method-index">02</span><h3>Add your context</h3><p>Pick a target role and add the experience, education and details only you can know.</p></article>
-                <article><span className="method-index">03</span><h3>Keep every claim</h3><p>Edit any line, pick a clean template and save a selectable-text PDF in your browser.</p></article>
+                <article><span className="method-index">01</span><h3>Found on GitHub</h3><p>Read the public profile, repositories, descriptions, topics, languages and README text.</p></article>
+                <article><span className="method-index">02</span><h3>You supplied</h3><p>Add a target role, an optional job description and the experience or education only you can confirm.</p></article>
+                <article><span className="method-index">03</span><h3>Drafted from evidence</h3><p>Edit every line, choose a template and print or save a selectable-text PDF in your browser.</p></article>
               </div>
             </section>
-            <footer className="landing-footer page-width"><span>cold coffee<span className="brand-period">.</span></span><span>Open-source evidence. Human-reviewed resumes.</span><span>No backend. No account. No invented metrics.</span></footer>
+            <footer className="landing-footer page-width"><span>cold coffee<span className="brand-period">.</span></span><span>Public GitHub evidence. Browser-local drafts. No account.</span></footer>
           </>
         )}
 
@@ -511,7 +518,7 @@ export default function App() {
                 <section className="evidence-summary" aria-label="Evidence summary">
                   <div className="summary-cell"><span className="summary-number">{analysis.repositories.length}</span><span className="summary-label">public repos owned by @{analysis.profile.login}</span></div>
                   <div className="summary-cell"><span className="summary-number">{Object.keys(analysis.languageTotals).length}</span><span className="summary-label">languages from GitHub data</span></div>
-                  <div className="summary-cell summary-languages"><span className="summary-label">MOST USED LANGUAGES · CODE BYTES</span><div className="language-bars">{languages.length ? languages.map(([language]) => <span className="language-bar-item" key={language} title={`${language}: ${formatLanguageShare(language, analysis.languageTotals)}%`}><i style={{ width: `${Math.max(8, formatLanguageShare(language, analysis.languageTotals))}%` }} /><b>{language}</b><small>{formatLanguageShare(language, analysis.languageTotals)}%</small></span>) : <span className="tiny-note">No language data available yet.</span>}</div></div>
+                  <div className="summary-cell summary-languages"><span className="summary-label">MOST USED LANGUAGES · CODE BYTES</span><div className="language-bars">{languages.length ? languages.map(([language]) => <span className="language-bar-item" key={language} title={`${language}: ${formatLanguageShare(language, analysis.languageTotals)}%`}><i style={{ width: `${Math.max(8, formatLanguageShare(language, analysis.languageTotals))}%` }} /><b>{language}</b><small>{formatLanguageShare(language, analysis.languageTotals) === 0 ? '<1' : formatLanguageShare(language, analysis.languageTotals)}%</small></span>) : <span className="tiny-note">No language data available yet.</span>}</div></div>
                 </section>
 
                 <section className="skills-evidence" aria-labelledby="skills-heading">
@@ -604,7 +611,7 @@ export default function App() {
 
               <aside className="preview-panel" aria-label="Live resume preview">
                 <div className="preview-panel-head"><div><span className="eyebrow">LIVE PREVIEW</span><h2>{TEMPLATE_TITLES[template].title}</h2></div><button type="button" className="preview-print-icon" onClick={handlePrint} aria-label="Print or save resume as PDF"><Printer size={16} /></button></div>
-                <div className="preview-scroll"><ResumePreview profile={analysis.profile} draft={draft} template={template} visibleSections={visibleSections} /></div>
+                <div className="preview-scroll"><ResumeSheetScale><ResumePreview profile={analysis.profile} draft={draft} template={template} visibleSections={visibleSections} /></ResumeSheetScale></div>
                 <div className="preview-caveat"><CheckCircle2 size={14} /><p>Preview updates as you edit. Review every claim before sharing.</p></div>
               </aside>
             </div>
