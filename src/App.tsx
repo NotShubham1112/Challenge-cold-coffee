@@ -3,12 +3,13 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CheckCircle2, CircleHelp,
-  Download, ExternalLink, FileText, FolderGit2, Github, LoaderCircle, LockKeyhole,
-  Plus, Printer, RefreshCw, RotateCcw, Save, Search, SlidersHorizontal, Sparkles, X,
+  Download, ExternalLink, FileText, FolderGit2, Github, Layers, LoaderCircle, LockKeyhole,
+  Plus, Printer, RefreshCw, RotateCcw, Save, Search, ShieldCheck, SlidersHorizontal, Sparkles, X,
 } from 'lucide-react'
 import { LandingSections } from './components/LandingSections'
 import { LandingStage } from './components/landing/LandingStage'
-import { TechLogo } from './components/TechLogo'
+import { PixelWord } from './components/landing/PixelWord'
+import { STACK_STRIP, TechLogo } from './components/TechLogo'
 import RepoExplorer, { type RepoFilters } from './components/RepoExplorer'
 import ResumePreview from './components/ResumePreview'
 import ResumeSheetScale from './components/ResumeSheetScale'
@@ -400,7 +401,50 @@ export default function App() {
     }
   }, [screen])
 
-  const dockItems: FloatingDockItem[] = [
+  const dockItems: FloatingDockItem[] = screen === 'landing'
+    ? [
+        {
+          title: 'Home',
+          icon: <img src="/logo.svg" alt="" className="h-full w-full object-contain" />,
+          href: '#landing-title',
+          active: true,
+          onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+        },
+        {
+          title: 'Problem',
+          icon: <CircleHelp className="h-full w-full" />,
+          href: '#problem',
+          onClick: () => document.getElementById('problem')?.scrollIntoView({ behavior: 'smooth' }),
+        },
+        {
+          title: 'How it works',
+          icon: <Layers className="h-full w-full" />,
+          href: '#how-it-works',
+          onClick: () => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' }),
+        },
+        {
+          title: 'Showcase',
+          icon: <FolderGit2 className="h-full w-full" />,
+          href: '#showcase',
+          onClick: () => document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' }),
+        },
+        {
+          title: 'Evidence',
+          icon: <ShieldCheck className="h-full w-full" />,
+          href: '#trust',
+          onClick: () => document.getElementById('trust')?.scrollIntoView({ behavior: 'smooth' }),
+        },
+        {
+          title: 'Analyze my GitHub',
+          icon: <Search className="h-full w-full" />,
+          href: '#github-username',
+          onClick: () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+            document.getElementById('github-username')?.focus()
+          },
+        },
+      ]
+    : [
         {
           title: 'Home',
           icon: <img src="/logo.svg" alt="" className="h-full w-full object-contain" />,
@@ -437,7 +481,7 @@ export default function App() {
           href: '#reset',
           onClick: startOver,
         },
-  ]
+      ]
 
   return (
     <div className={`app-shell screen-${screen} print:pb-0 ${screen === 'landing' ? '' : 'pb-28'}`}>
@@ -445,7 +489,7 @@ export default function App() {
       <main id="main-content">
         {screen === 'landing' && (
           <>
-            <header className="lp-header page-width">
+            <header className="site-header page-width">
               <a
                 className="site-brand"
                 href="#landing-title"
@@ -455,47 +499,69 @@ export default function App() {
                 <img src="/logo.svg" alt="" width={24} height={21} />
                 Resume Enchantment
               </a>
+              <nav className="site-nav" aria-label="Sections">
+                <a href="#problem">Problem</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#showcase">Product</a>
+                <a href="#trust">Evidence</a>
+              </nav>
               <a
-                className="lp-header-link"
-                href="https://github.com/NotShubham1112/Challenge-cold-coffee"
-                target="_blank"
-                rel="noreferrer"
+                className="site-header-cta"
+                href="#github-username"
+                onClick={(event) => {
+                  event.preventDefault()
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  document.getElementById('github-username')?.focus()
+                }}
               >
-                <Github size={15} aria-hidden="true" />
-                GitHub
+                Analyze my GitHub
+                <ArrowRight size={14} aria-hidden="true" />
               </a>
             </header>
 
-            <section className="lp-hero page-width" aria-labelledby="landing-title">
-              <div className="lp-hero-inner">
-                <h1 id="landing-title" className="lp-title">Your GitHub, as a resume.</h1>
-                <p className="lp-sub">Public repositories in. A draft you actually reviewed out.</p>
-                <form className="lp-form" onSubmit={handleUsernameSubmit} noValidate>
+            <section className="landing-hero page-width" aria-labelledby="landing-title">
+              <div className="landing-hero-inner">
+                <h1 id="landing-title">
+                  <span className="sr-only">Your GitHub has a story. Make it your resume.</span>
+                  <span aria-hidden="true">
+                    Your GitHub has a <PixelWord />
+                    <br />
+                    Make it{' '}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- bundled brand mark */}
+                    <img className="hero-inline-mark" src="/logo.svg" alt="" width={64} height={56} />{' '}
+                    your resume.
+                  </span>
+                </h1>
+                <p className="landing-lede">Turn your real projects into a professional resume, backed by the work you’ve actually done.</p>
+                <form className="username-form" onSubmit={handleUsernameSubmit} noValidate>
                   <label htmlFor="github-username" className="sr-only">GitHub username</label>
-                  <div className={`lp-field${usernameError ? ' field-invalid' : ''}`}>
-                    <span className="lp-prefix" aria-hidden="true">github.com/</span>
-                    <input
-                      id="github-username"
-                      name="github-username"
-                      autoComplete="username"
-                      value={usernameInput}
-                      onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }}
-                      placeholder="username"
-                      aria-describedby={usernameError ? 'username-error' : undefined}
-                      aria-invalid={Boolean(usernameError)}
-                      maxLength={39}
-                    />
-                    <button type="submit" className="lp-submit" disabled={analysisLoading}>
-                      {analysisLoading ? <LoaderCircle size={15} className="spin" aria-hidden="true" /> : null}
-                      Analyze
+                  <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
+                    <span className="username-prefix" aria-hidden="true">github.com /</span>
+                    <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="Enter your GitHub username" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
+                    <button type="submit" className="button-primary landing-submit" disabled={analysisLoading}>
+                      <span>Analyze my GitHub</span><ArrowRight size={16} aria-hidden="true" />
                     </button>
                   </div>
-                  {usernameError && <p className="lp-note lp-error" id="username-error" role="alert">{usernameError}</p>}
+                  {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Free to start · No resume template hunting · Public GitHub data only</p>}
                 </form>
+                <p className="api-note hero-note"><CircleHelp size={14} aria-hidden="true" />GitHub’s anonymous API has a usage limit. If it’s reached, we’ll show when you can try again.</p>
               </div>
 
-              <div className="lp-preview">
+              <div className="hero-preview">
                 <LandingStage />
+                <p className="stage-caption">Illustrative preview. Your own repositories, evidence and resume appear here.</p>
+              </div>
+
+              <div className="logo-strip">
+                <p className="logo-strip-label">Built from the stacks you already ship</p>
+                <ul className="logo-strip-row">
+                  {STACK_STRIP.map((tech) => (
+                    <li className="logo-strip-item" key={tech}>
+                      <TechLogo name={tech} size={18} />
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </section>
             <LandingSections
@@ -659,19 +725,15 @@ export default function App() {
         )}
       </main>
 
-      {screen !== 'landing' && (
-        <>
-          <footer className="app-footer"><div className="page-width"><span className="app-footer-brand"><img src="/logo.svg" alt="" width={18} height={16} />Resume Enchantment</span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
+      <footer className="app-footer"><div className="page-width"><span className="app-footer-brand"><img src="/logo.svg" alt="" width={18} height={16} />Resume Enchantment</span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
 
-          <div
-            className={`pointer-events-none fixed bottom-5 right-5 z-40 transition-[opacity,translate] duration-300 ease-out md:inset-x-0 md:flex md:justify-center print:hidden ${dockHidden ? 'translate-y-8 opacity-0' : 'translate-y-0 opacity-100'}`}
-            aria-hidden={dockHidden}
-            inert={dockHidden}
-          >
-            <FloatingDock items={dockItems} />
-          </div>
-        </>
-      )}
+      <div
+        className={`pointer-events-none fixed bottom-5 right-5 z-40 transition-[opacity,translate] duration-300 ease-out md:inset-x-0 md:flex md:justify-center print:hidden ${dockHidden ? 'translate-y-8 opacity-0' : 'translate-y-0 opacity-100'}`}
+        aria-hidden={dockHidden}
+        inert={dockHidden}
+      >
+        <FloatingDock items={dockItems} />
+      </div>
 
       {toast && <div className={`toast toast-${toast.kind}`} role="status" aria-live="polite"><span className="toast-icon">{toast.kind === 'success' ? <CheckCircle2 size={17} /> : toast.kind === 'error' ? <CircleHelp size={17} /> : <Sparkles size={16} />}</span><span>{toast.message}</span><button type="button" onClick={() => setToast(null)} aria-label="Dismiss notification"><X size={15} /></button></div>}
       {analysis && draft && <div className="print-area"><ResumePreview profile={analysis.profile} draft={draft} template={template} visibleSections={visibleSections} /></div>}
