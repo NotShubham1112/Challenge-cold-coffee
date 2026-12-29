@@ -133,7 +133,7 @@ const FloatingDockMobile = ({
           colors={["#ddd6fe", "#8b5cf6", "#5b21b6"]}
           dotSize={1}
           intensity={0.45}
-          speed={0}
+          speed={0.9}
           interactive={false}
           className="pointer-events-none absolute inset-0 opacity-65 dark:opacity-55 print:hidden"
         />
@@ -168,7 +168,7 @@ const FloatingDockDesktop = ({
           colors={["#ddd6fe", "#8b5cf6", "#5b21b6"]}
           dotSize={1}
           intensity={0.45}
-          speed={0}
+          speed={0.9}
           interactive={false}
           className="pointer-events-none absolute inset-0 opacity-70 dark:opacity-60"
         />

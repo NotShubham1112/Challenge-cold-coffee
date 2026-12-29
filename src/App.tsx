@@ -383,6 +383,24 @@ export default function App() {
 
   const matchingSkillEvidence = (skill: string) => analysis?.skills.find((entry) => entry.name.toLowerCase() === skill.toLowerCase())
 
+  const [dockHidden, setDockHidden] = useState(false)
+
+  useEffect(() => {
+    const updateDock = () => {
+      const doc = document.documentElement
+      const scrollable = doc.scrollHeight > window.innerHeight + 160
+      const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 140
+      setDockHidden(scrollable && atBottom)
+    }
+    updateDock()
+    window.addEventListener('scroll', updateDock, { passive: true })
+    window.addEventListener('resize', updateDock)
+    return () => {
+      window.removeEventListener('scroll', updateDock)
+      window.removeEventListener('resize', updateDock)
+    }
+  }, [screen])
+
   const dockItems: FloatingDockItem[] = screen === 'landing'
     ? [
         {
@@ -709,7 +727,11 @@ export default function App() {
 
       <footer className="app-footer"><div className="page-width"><span className="app-footer-brand"><img src="/logo.svg" alt="" width={18} height={16} />Resume Enchantment</span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
 
-      <div className="pointer-events-none fixed bottom-5 right-5 z-40 md:inset-x-0 md:flex md:justify-center print:hidden">
+      <div
+        className={`pointer-events-none fixed bottom-5 right-5 z-40 transition-[opacity,translate] duration-300 ease-out md:inset-x-0 md:flex md:justify-center print:hidden ${dockHidden ? 'translate-y-8 opacity-0' : 'translate-y-0 opacity-100'}`}
+        aria-hidden={dockHidden}
+        inert={dockHidden}
+      >
         <FloatingDock items={dockItems} />
       </div>
 

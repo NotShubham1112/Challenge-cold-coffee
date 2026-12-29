@@ -2,24 +2,26 @@
 
 import { useEffect, useRef } from "react";
 
-type Tone = "ink" | "bright";
+type Tone = "ink" | "rose" | "red" | "orange" | "blue";
 type Word = { text: string; tone: Tone };
 
 const WORDS: Word[] = [
   { text: "story", tone: "ink" },
-  { text: "signal", tone: "bright" },
-  { text: "history", tone: "bright" },
-  { text: "record", tone: "bright" },
-  { text: "blueprint", tone: "bright" },
-  { text: "narrative", tone: "bright" },
-  { text: "trajectory", tone: "bright" },
-  { text: "fingerprint", tone: "bright" },
-  { text: "portfolio", tone: "bright" },
-  { text: "foundation", tone: "bright" },
+  { text: "proof", tone: "rose" },
+  { text: "craft", tone: "orange" },
+  { text: "trace", tone: "blue" },
+  { text: "build", tone: "red" },
+  { text: "stack", tone: "rose" },
+  { text: "spark", tone: "orange" },
+  { text: "shape", tone: "blue" },
 ];
 
-const FIRST_HOLD_MS = 1500;
-const HOLD_MS: Record<Tone, number> = { ink: 2200, bright: 2600 };
+const BRIGHT_TONES = ["rose", "red", "orange", "blue"] as const;
+
+type Palette = Record<Tone, string>;
+
+const FIRST_HOLD_MS = 1600;
+const HOLD_MS = 2300;
 const DISSOLVE_MS = 700;
 const DISSOLVE_WAVE_MS = 150;
 const PARTICLE_LIFE_MS = 820;
@@ -54,12 +56,15 @@ export function PixelWord() {
         timer = window.setTimeout(resolve, ms);
       });
 
-    const readPalette = () => {
+    const readPalette = (): Palette => {
       const styles = getComputedStyle(document.documentElement);
       const token = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback;
       return {
         ink: token("--cc-ink", "#141414"),
-        bright: token("--cc-word-bright", "#ff2a8a"),
+        rose: token("--cc-word-rose", "#ff2a8a"),
+        red: token("--cc-word-red", "#ff3b30"),
+        orange: token("--cc-word-orange", "#ff7a1a"),
+        blue: token("--cc-word-blue", "#1f6fff"),
       };
     };
 
@@ -73,9 +78,29 @@ export function PixelWord() {
       const fontSize = Number.parseFloat(styles.fontSize);
       if (!box.width || !box.height || !fontSize) return;
 
+      // The canvas is padded well past the word so particles can fly out of the
+      // text box instead of being clipped at its edges.
+      const padX = Math.max(160, Math.round(box.width * 0.45));
+      const padTop = Math.max(100, Math.round(box.height * 0.95));
+      const padBottom = Math.max(220, Math.round(box.height * 2.4));
+      const stageWidth = box.width + padX * 2;
+      const stageHeight = box.height + padTop + padBottom;
+
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(box.width * dpr);
-      canvas.height = Math.round(box.height * dpr);
+      canvas.width = Math.round(stageWidth * dpr);
+      canvas.height = Math.round(stageHeight * dpr);
+      canvas.style.left = `${-padX}px`;
+      canvas.style.top = `${-padTop}px`;
+      canvas.style.width = `${stageWidth}px`;
+      canvas.style.height = `${stageHeight}px`;
+
+      // A zero-height inline-block sits exactly on the text baseline, so the
+      // pixel grid lands on the same line as the real glyphs.
+      const baselineProbe = document.createElement("span");
+      baselineProbe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline;";
+      text.appendChild(baselineProbe);
+      const baseline = baselineProbe.getBoundingClientRect().top - box.top + padTop;
+      baselineProbe.remove();
 
       const glyphs = `${word.text}.`;
       const probe = document.createElement("canvas");
@@ -88,33 +113,45 @@ export function PixelWord() {
       probeCtx.textBaseline = "alphabetic";
       probeCtx.fillStyle = "#000";
 
-      const letterSpacingTarget = probeCtx as CanvasRenderingContext2D & { letterSpacing?: string };
-      const supportsLetterSpacing = typeof letterSpacingTarget.letterSpacing === "string";
+      const spacingTarget = probeCtx as CanvasRenderingContext2D & { letterSpacing?: string };
+      const supportsLetterSpacing = typeof spacingTarget.letterSpacing === "string";
       if (supportsLetterSpacing) {
-        letterSpacingTarget.letterSpacing = styles.letterSpacing;
+        spacingTarget.letterSpacing = styles.letterSpacing;
       }
 
-      const metrics = probeCtx.measureText(glyphs);
-      const ascent = metrics.fontBoundingBoxAscent || metrics.actualBoundingBoxAscent;
-      const descent = metrics.fontBoundingBoxDescent || metrics.actualBoundingBoxDescent;
-      const baseline = (box.height - (ascent + descent)) / 2 + ascent;
-
-      let wordWidth = metrics.width;
+      const spacing = Number.parseFloat(styles.letterSpacing) || 0;
+      let wordWidth: number;
       if (supportsLetterSpacing) {
-        probeCtx.fillText(glyphs, 0, baseline);
+        wordWidth = probeCtx.measureText(glyphs).width;
       } else {
-        const spacing = Number.parseFloat(styles.letterSpacing) || 0;
-        let cursor = 0;
+        wordWidth = 0;
+        for (const char of glyphs) {
+          wordWidth += probeCtx.measureText(char).width + spacing;
+        }
+        wordWidth = Math.max(1, wordWidth - spacing);
+      }
+
+      // The CSS word is centered inside the fixed-width slot; draw the probe at
+      // the same origin so the pixels match the glyphs.
+      const originX = padX + Math.max(0, (box.width - wordWidth) / 2);
+      if (supportsLetterSpacing) {
+        probeCtx.fillText(glyphs, originX, baseline);
+      } else {
+        let cursor = originX;
         for (const char of glyphs) {
           probeCtx.fillText(char, cursor, baseline);
           cursor += probeCtx.measureText(char).width + spacing;
         }
-        wordWidth = Math.max(1, cursor - spacing);
       }
 
       const pixels = probeCtx.getImageData(0, 0, probe.width, probe.height).data;
       const palette = readPalette();
-      const color = word.tone === "bright" ? palette.bright : palette.ink;
+      const stops = BRIGHT_TONES.map((tone) => palette[tone]);
+      const colorAt = (left: number) => {
+        const ratio = Math.min(0.999, Math.max(0, (left - originX) / Math.max(1, wordWidth)));
+        return stops[Math.floor(ratio * stops.length)];
+      };
+
       const cellSize = Math.max(3, Math.round(fontSize * 0.055));
       const cell = cellSize * dpr;
 
@@ -137,20 +174,20 @@ export function PixelWord() {
           const sy = Math.min(probe.height - 1, Math.round(y + cell / 2));
           if (pixels[(sy * probe.width + sx) * 4 + 3] < 70) continue;
           const left = x / dpr;
-          const centerX = left + cellSize / 2;
+          const centerX = left - originX + cellSize / 2;
           const offset = centerX - wordWidth / 2;
-          const delay = (Math.max(0, left) / wordWidth) * DISSOLVE_WAVE_MS + Math.random() * 70;
+          const delay = (Math.max(0, left - originX) / Math.max(1, wordWidth)) * DISSOLVE_WAVE_MS + Math.random() * 70;
           const life = PARTICLE_LIFE_MS * (0.55 + Math.random() * 0.45);
           longest = Math.max(longest, delay + life);
           particles.push({
             x: left,
             y: y / dpr,
-            vx: offset * 3.1 + (Math.random() - 0.5) * 110,
-            vy: -40 - Math.random() * 200 + offset * 0.8,
+            vx: offset * 3.4 + (Math.random() - 0.5) * 150,
+            vy: -70 - Math.random() * 230 + offset * 0.8,
             size: cellSize,
             delay,
             life,
-            color,
+            color: colorAt(left),
           });
         }
       }
@@ -163,7 +200,7 @@ export function PixelWord() {
         last = now;
         const elapsed = now - start;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, box.width, box.height);
+        ctx.clearRect(0, 0, stageWidth, stageHeight);
         let alive = false;
         for (const particle of particles) {
           const age = elapsed - particle.delay;
@@ -229,7 +266,7 @@ export function PixelWord() {
         if (disposed) return;
         index = (index + 1) % WORDS.length;
         enter(WORDS[index]);
-        await sleep(HOLD_MS[WORDS[index].tone]);
+        await sleep(HOLD_MS);
       }
     };
     void run();
@@ -249,7 +286,7 @@ export function PixelWord() {
           <span key={word.text}>{word.text}.</span>
         ))}
       </span>
-      <span className="pixel-word-text" ref={textRef}>
+      <span className="pixel-word-text" ref={textRef} data-tone={WORDS[0].tone}>
         {WORDS[0].text}.
       </span>
       <canvas className="pixel-word-canvas" ref={canvasRef} aria-hidden="true" />
