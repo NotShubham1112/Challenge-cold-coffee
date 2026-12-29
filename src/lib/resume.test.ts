@@ -40,15 +40,19 @@ describe('local resume draft', () => {
     const draft = buildResumeDraft(analysis, 'Frontend Developer', ['tiny-dashboard'])
     expect(draft.projects.map((project) => project.repoName)).toEqual(['tiny-dashboard'])
     expect(draft.summary).toContain('tiny-dashboard')
+    expect(draft.summary).not.toContain('GitHub profile bio')
+    expect(draft.summary).not.toContain('Developer exploring web projects.')
     expect(draft.summary).not.toContain('unselected-lab')
   })
 
   it('uses repository metadata as literal evidence rather than inventing achievements', () => {
     const draft = buildResumeDraft(analysis, 'Frontend Developer', ['tiny-dashboard'])
-    expect(draft.projects[0].bullets).toContain('A dashboard prototype.')
-    expect(draft.projects[0].bullets).toContain('GitHub language data: TypeScript, CSS.')
+    expect(draft.projects[0].description).toBe('A dashboard prototype.')
+    expect(draft.projects[0].bullets).toContain('Technologies detected in GitHub language data: TypeScript, CSS.')
+    expect(draft.projects[0].bullets).not.toContain(draft.projects[0].description)
     expect(draft.projects[0].bullets.some((bullet) => /\b\d+%\b|increased|reduced|improved|led a team/i.test(bullet))).toBe(false)
     expect(draft.projects[0].bullets.some((bullet) => bullet.includes('GitHub star'))).toBe(false)
+    expect(draft.projects[0].bullets).not.toContain('A dashboard prototype.')
   })
 
   it('does not add job-description keywords that lack repository evidence', () => {
