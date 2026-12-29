@@ -15,6 +15,7 @@ import ResumePreview from './components/ResumePreview'
 import ResumeSheetScale from './components/ResumeSheetScale'
 import { FloatingDock, type FloatingDockItem } from './components/ui/floating-dock'
 import { RainbowButtonDispersion } from './components/ui/rainbow-button-dispersion'
+import { RippleButtonShaderMatrix } from './components/ui/ripple-button-shader'
 import {
   analyzeGithubProfile, formatLanguageShare, GitHubApiError, isValidGithubUsername,
   normalizeUsername, type GithubAnalysis, type SkillEvidence,
@@ -491,6 +492,12 @@ export default function App() {
         {screen === 'landing' && (
           <>
             <header className="site-header page-width">
+              <RippleButtonShaderMatrix
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  document.getElementById('github-username')?.focus()
+                }}
+              />
               <a
                 className="site-brand"
                 href="#landing-title"
@@ -499,24 +506,6 @@ export default function App() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- bundled brand mark */}
                 <img src="/logo.svg" alt="" width={24} height={21} />
                 Resume Enchantment
-              </a>
-              <nav className="site-nav" aria-label="Sections">
-                <a href="#problem">Problem</a>
-                <a href="#how-it-works">How it works</a>
-                <a href="#showcase">Product</a>
-                <a href="#trust">Evidence</a>
-              </nav>
-              <a
-                className="site-header-cta"
-                href="#github-username"
-                onClick={(event) => {
-                  event.preventDefault()
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
-                  document.getElementById('github-username')?.focus()
-                }}
-              >
-                Analyze my GitHub
-                <ArrowRight size={14} aria-hidden="true" />
               </a>
             </header>
 

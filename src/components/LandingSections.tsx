@@ -4,18 +4,17 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  Download,
   FileText,
   FolderGit2,
   Github,
   LockKeyhole,
-  PencilLine,
   Search,
-  ShieldCheck,
 } from "lucide-react";
+import { useRef } from "react";
 
 import { TechLogo } from "@/components/TechLogo";
-import { Cover } from "@/components/ui/cover";
+import { PointerHighlight } from "@/components/ui/pointer-highlight";
+import { AnimatedBeam } from "@/components/ui/animated-beam";
 
 const STEPS = [
   {
@@ -32,29 +31,6 @@ const STEPS = [
     index: "03",
     title: "Build your resume",
     body: "Generate a draft, edit every line, preview it live and export a clean document.",
-  },
-];
-
-const TRUST_CARDS = [
-  {
-    icon: ShieldCheck,
-    title: "Provenance stays visible",
-    body: "GitHub-derived information remains distinguishable from anything you add yourself.",
-  },
-  {
-    icon: Search,
-    title: "Skills stay honest",
-    body: "Inferred skills are never presented as verified facts. If your repositories do not support it, it stays out.",
-  },
-  {
-    icon: PencilLine,
-    title: "You control the wording",
-    body: "Every line is editable before export, so the final document sounds like you.",
-  },
-  {
-    icon: Download,
-    title: "A resume you can defend",
-    body: "Export a clean, ATS-friendly document assembled only from evidence you reviewed.",
   },
 ];
 
@@ -137,6 +113,13 @@ function StepArtResume() {
 }
 
 export function LandingSections({ onStart }: { onStart: () => void }) {
+  const beamContainerRef = useRef<HTMLDivElement>(null);
+  const sourceRef = useRef<HTMLDivElement>(null);
+  const sourceRef2 = useRef<HTMLDivElement>(null);
+  const sourceRef3 = useRef<HTMLDivElement>(null);
+  const hubRef = useRef<HTMLDivElement>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
+
   return (
     <>
       {/* The problem */}
@@ -298,26 +281,105 @@ export function LandingSections({ onStart }: { onStart: () => void }) {
               you know.
             </p>
           </div>
-          <ul className="m-trust-grid">
-            {TRUST_CARDS.map((card) => (
-              <li className="m-trust-card" key={card.title}>
-                <card.icon size={20} aria-hidden="true" />
-                <h3>{card.title}</h3>
-                <p>{card.body}</p>
-              </li>
-            ))}
-          </ul>
+
+          <div className="m-beam-container" ref={beamContainerRef}>
+            {/* Source nodes */}
+            <div className="m-beam-source">
+              <div className="m-beam-node" ref={sourceRef}>
+                <Github size={24} aria-hidden="true" />
+                <span>GitHub repos</span>
+              </div>
+              <div className="m-beam-node" ref={sourceRef2}>
+                <FolderGit2 size={24} aria-hidden="true" />
+                <span>Repository evidence</span>
+              </div>
+              <div className="m-beam-node" ref={sourceRef3}>
+                <Search size={24} aria-hidden="true" />
+                <span>Inferred skills</span>
+              </div>
+            </div>
+
+            {/* Hub */}
+            <div className="m-beam-hub" ref={hubRef}>
+              <span className="m-beam-hub-label">Your resume</span>
+            </div>
+
+            {/* Output */}
+            <div className="m-beam-output">
+              <div className="m-beam-node" ref={outputRef}>
+                <FileText size={24} aria-hidden="true" />
+                <span>Exported document</span>
+              </div>
+            </div>
+
+            {/* Beams */}
+            <AnimatedBeam
+              containerRef={beamContainerRef}
+              fromRef={sourceRef}
+              toRef={hubRef}
+              duration={4}
+              pathColor="var(--cc-ink-soft)"
+              pathWidth={1.5}
+              pathOpacity={0.2}
+              gradientStartColor="var(--cc-ink)"
+              gradientStopColor="var(--cc-ink-soft)"
+              curvature={30}
+            />
+            <AnimatedBeam
+              containerRef={beamContainerRef}
+              fromRef={sourceRef2}
+              toRef={hubRef}
+              duration={4}
+              delay={0.2}
+              pathColor="var(--cc-ink-soft)"
+              pathWidth={1.5}
+              pathOpacity={0.2}
+              gradientStartColor="var(--cc-ink)"
+              gradientStopColor="var(--cc-ink-soft)"
+              curvature={0}
+            />
+            <AnimatedBeam
+              containerRef={beamContainerRef}
+              fromRef={sourceRef3}
+              toRef={hubRef}
+              duration={4}
+              delay={0.4}
+              pathColor="var(--cc-ink-soft)"
+              pathWidth={1.5}
+              pathOpacity={0.2}
+              gradientStartColor="var(--cc-ink)"
+              gradientStopColor="var(--cc-ink-soft)"
+              curvature={-30}
+            />
+            <AnimatedBeam
+              containerRef={beamContainerRef}
+              fromRef={hubRef}
+              toRef={outputRef}
+              duration={4}
+              delay={0.6}
+              pathWidth={1.5}
+              pathOpacity={0.2}
+              gradientStartColor="var(--cc-ink)"
+              gradientStopColor="var(--cc-ink-soft)"
+              curvature={0}
+            />
+          </div>
         </div>
       </section>
 
       {/* Closing CTA */}
       <section aria-labelledby="close-heading" className="m-section m-close-section page-width">
         <div className="m-close-center">
-          {/* Heading rendered as a div because Cover renders a block element inside it. */}
           <div id="close-heading" role="heading" aria-level={2} className="m-title-xl">
-            Make your <Cover>work speak.</Cover>
+            Make your{" "}
+            <PointerHighlight
+              containerClassName="inline-block align-middle"
+              rectangleClassName="bg-[var(--cc-subtle)] border-[var(--cc-line-strong)] dark:bg-neutral-800 dark:border-neutral-600"
+            >
+              <span className="relative z-10 inline-block px-[0.2em] pb-[0.06em]">work speak.</span>
+            </PointerHighlight>
           </div>
-          <p className="m-lede-center">
+          <p className="m-lede">
             Your next resume starts with what you&apos;ve already built.
           </p>
           <div className="m-close-actions">
