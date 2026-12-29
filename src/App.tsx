@@ -2,13 +2,16 @@
 
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, CheckCircle2, CircleHelp, Coffee,
-  Download, ExternalLink, Github, LoaderCircle, LockKeyhole, Plus, Printer, RefreshCw, RotateCcw,
-  Save, Search, Sparkles, X,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CheckCircle2, CircleHelp, Coffee,
+  Download, ExternalLink, FileText, FolderGit2, Github, Layers, LoaderCircle, LockKeyhole,
+  Plus, Printer, RefreshCw, RotateCcw, Save, Search, ShieldCheck, SlidersHorizontal, Sparkles, X,
 } from 'lucide-react'
+import { LandingSections } from './components/LandingSections'
+import { LandingStage } from './components/landing/LandingStage'
 import RepoExplorer, { type RepoFilters } from './components/RepoExplorer'
 import ResumePreview from './components/ResumePreview'
 import ResumeSheetScale from './components/ResumeSheetScale'
+import { FloatingDock, type FloatingDockItem } from './components/ui/floating-dock'
 import {
   analyzeGithubProfile, formatLanguageShare, GitHubApiError, isValidGithubUsername,
   normalizeUsername, type GithubAnalysis, type SkillEvidence,
@@ -74,37 +77,6 @@ function FactEditor({
 
 function createFact(kind: FactKind): UserFact {
   return { id: makeId(), kind, title: '', organization: '', dates: '', location: '', bullets: [] }
-}
-
-function IntroLogo({ onHome }: { onHome: () => void }) {
-  return <button className="brand-button" type="button" onClick={onHome} aria-label="Cold Coffee home">
-    <span className="brand-mark"><Coffee size={17} strokeWidth={1.7} aria-hidden="true" /></span>
-    <span className="brand-name">cold coffee<span className="brand-period">.</span></span>
-  </button>
-}
-
-function ProgressHeader({ screen, hasAnalysis, hasDraft, onNavigate }: { screen: Screen; hasAnalysis: boolean; hasDraft: boolean; onNavigate: (screen: Screen) => void }) {
-  if (screen === 'landing') return null
-  const steps: { id: Screen; label: string; completed: boolean; enabled: boolean }[] = [
-    { id: 'profile', label: 'Explore GitHub', completed: hasAnalysis, enabled: hasAnalysis },
-    { id: 'setup', label: 'Shape your resume', completed: hasDraft, enabled: hasAnalysis },
-    { id: 'editor', label: 'Review & export', completed: false, enabled: hasDraft },
-  ]
-  const currentIndex = Math.max(0, steps.findIndex((step) => step.id === screen))
-  return <>
-    <nav className="stepper" aria-label="Resume creation steps">
-      {steps.map((step, index) => {
-        const active = screen === step.id
-        return <div className="stepper-item-wrap" key={step.id}>
-          {index > 0 && <span className={`stepper-connector${steps[index - 1].completed ? ' done' : ''}`} aria-hidden="true" />}
-          <button type="button" className={`stepper-item${active ? ' current' : ''}${step.completed ? ' complete' : ''}`} onClick={() => step.enabled && onNavigate(step.id)} disabled={!step.enabled} aria-current={active ? 'step' : undefined}>
-            <span className="stepper-number">{step.completed && !active ? <Check size={12} aria-hidden="true" /> : `0${index + 1}`}</span><span>{step.label}</span>
-          </button>
-        </div>
-      })}
-    </nav>
-    <span className="stepper-mobile-current" aria-hidden="true">Step {currentIndex + 1} of 3<span className="stepper-mobile-label"> · {steps[currentIndex].label}</span></span>
-  </>
 }
 
 function getErrorMessage(error: unknown): string {
@@ -409,64 +381,124 @@ export default function App() {
 
   const matchingSkillEvidence = (skill: string) => analysis?.skills.find((entry) => entry.name.toLowerCase() === skill.toLowerCase())
 
+  const dockItems: FloatingDockItem[] = screen === 'landing'
+    ? [
+        {
+          title: 'Home',
+          icon: <Coffee className="h-full w-full" />,
+          href: '#landing-title',
+          active: true,
+          onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+        },
+        {
+          title: 'Problem',
+          icon: <CircleHelp className="h-full w-full" />,
+          href: '#problem',
+          onClick: () => document.getElementById('problem')?.scrollIntoView({ behavior: 'smooth' }),
+        },
+        {
+          title: 'How it works',
+          icon: <Layers className="h-full w-full" />,
+          href: '#how-it-works',
+          onClick: () => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' }),
+        },
+        {
+          title: 'Showcase',
+          icon: <FolderGit2 className="h-full w-full" />,
+          href: '#showcase',
+          onClick: () => document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' }),
+        },
+        {
+          title: 'Evidence',
+          icon: <ShieldCheck className="h-full w-full" />,
+          href: '#trust',
+          onClick: () => document.getElementById('trust')?.scrollIntoView({ behavior: 'smooth' }),
+        },
+        {
+          title: 'Analyze my GitHub',
+          icon: <Search className="h-full w-full" />,
+          href: '#github-username',
+          onClick: () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+            document.getElementById('github-username')?.focus()
+          },
+        },
+      ]
+    : [
+        {
+          title: 'Home',
+          icon: <Coffee className="h-full w-full" />,
+          href: '#',
+          onClick: startOver,
+        },
+        {
+          title: 'Explore GitHub',
+          icon: <FolderGit2 className="h-full w-full" />,
+          href: '#profile',
+          active: screen === 'profile',
+          disabled: !analysis,
+          onClick: () => analysis && goTo('profile'),
+        },
+        {
+          title: 'Shape resume',
+          icon: <SlidersHorizontal className="h-full w-full" />,
+          href: '#setup',
+          active: screen === 'setup',
+          disabled: !analysis,
+          onClick: () => analysis && goTo('setup'),
+        },
+        {
+          title: 'Review & export',
+          icon: <FileText className="h-full w-full" />,
+          href: '#editor',
+          active: screen === 'editor',
+          disabled: !draft,
+          onClick: () => draft && goTo('editor'),
+        },
+        {
+          title: 'Start over',
+          icon: <RotateCcw className="h-full w-full" />,
+          href: '#reset',
+          onClick: startOver,
+        },
+      ]
+
   return (
-    <div className={`app-shell screen-${screen}`}>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <IntroLogo onHome={startOver} />
-          <ProgressHeader screen={screen} hasAnalysis={Boolean(analysis)} hasDraft={Boolean(draft)} onNavigate={goTo} />
-          {(screen !== 'landing') && <button type="button" className="topbar-new-button" onClick={startOver}><RotateCcw size={14} aria-hidden="true" /><span>Start over</span></button>}
-        </div>
-      </header>
+    <div className={`app-shell screen-${screen} print:pb-0 ${screen === 'landing' ? '' : 'pb-28'}`}>
 
       <main id="main-content">
         {screen === 'landing' && (
           <>
-            <section className="landing-hero page-width">
-              <div className="landing-copy">
-                <p className="eyebrow landing-kicker"><span className="eyebrow-rule" />From public work to professional proof</p>
-                <h1>Your GitHub has a story.<br />Make it a <em>resume.</em></h1>
-                <p className="landing-lede">Turn public projects and repository evidence into a resume draft you can review, edit, and stand behind.</p>
-                <form className="username-form" onSubmit={handleUsernameSubmit} noValidate>
-                  <label htmlFor="github-username">GitHub username</label>
-                  <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
-                    <span className="username-prefix" aria-hidden="true">github.com /</span>
-                    <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="octocat" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
-                    <button type="submit" className="button-primary landing-submit" disabled={analysisLoading}>
-                      <span>Analyze profile</span><ArrowRight size={16} aria-hidden="true" />
-                    </button>
-                  </div>
-                  {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Public GitHub data only. No sign-in needed.</p>}
-                </form>
-                <p className="api-note"><CircleHelp size={14} aria-hidden="true" />GitHub’s anonymous API has a usage limit. If it’s reached, we’ll show when you can try again.</p>
+            <section className="landing-hero page-width" aria-labelledby="landing-title">
+              <div className="landing-hero-head">
+                <p className="eyebrow landing-kicker"><span className="eyebrow-rule" aria-hidden="true" />Your work is your proof</p>
+                <h1 id="landing-title">Your GitHub has a story.<br />Make it your resume.</h1>
               </div>
-              <aside className="hero-note" aria-label="How Cold Coffee works">
-                <div className="hero-note-top"><span className="hero-note-label">HOW THE DRAFT IS BUILT</span><span className="hero-note-index">EVIDENCE → DOCUMENT</span></div>
-                <div className="evidence-illustration" aria-hidden="true">
-                  <div className="evidence-line"><span className="evidence-node solid" /><span className="evidence-mono">GITHUB / PUBLIC</span><span className="evidence-line-fill" /></div>
-                  <div className="evidence-card">
-                    <div className="evidence-card-label"><Github size={14} />FOUND ON GITHUB</div>
-                    <div className="evidence-bar wide" /><div className="evidence-bar medium" /><div className="evidence-tag-row"><i /><i /><i /></div>
-                  </div>
-                  <div className="evidence-connector"><span /><span /><span /></div>
-                  <div className="evidence-line"><span className="evidence-node" /><span className="evidence-mono">YOU SUPPLIED</span><span className="evidence-line-fill" /></div>
-                  <div className="evidence-card resume-mock-card">
-                    <div className="evidence-card-label"><CheckCircle2 size={14} />DRAFTED FROM EVIDENCE</div>
-                    <div className="evidence-bar wide" /><div className="evidence-bar short" /><div className="evidence-rule" /><div className="evidence-bar medium" />
-                  </div>
+              <div className="landing-hero-body">
+                <div className="landing-copy">
+                  <p className="landing-lede">Turn your real projects into a professional resume, backed by the work you’ve actually done.</p>
+                  <form className="username-form" onSubmit={handleUsernameSubmit} noValidate>
+                    <label htmlFor="github-username">GitHub username</label>
+                    <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
+                      <span className="username-prefix" aria-hidden="true">github.com /</span>
+                      <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="Enter your GitHub username" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
+                      <button type="submit" className="button-primary landing-submit" disabled={analysisLoading}>
+                        <span>Analyze my GitHub</span><ArrowRight size={16} aria-hidden="true" />
+                      </button>
+                    </div>
+                    {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Free to start · No resume template hunting · Public GitHub data only</p>}
+                  </form>
+                  <p className="api-note"><CircleHelp size={14} aria-hidden="true" />GitHub’s anonymous API has a usage limit. If it’s reached, we’ll show when you can try again.</p>
                 </div>
-                <div className="hero-note-bottom"><span>Nothing invented.</span><span>Everything editable.</span></div>
-              </aside>
-            </section>
-            <section className="how-it-works page-width" aria-labelledby="how-heading">
-              <div className="how-intro"><p className="eyebrow">How it works</p><h2 id="how-heading">From repository evidence to a resume you can defend.</h2></div>
-              <div className="method-steps">
-                <article><span className="method-index">01</span><h3>Found on GitHub</h3><p>Read the public profile, repositories, descriptions, topics, languages and README text.</p></article>
-                <article><span className="method-index">02</span><h3>You supplied</h3><p>Add a target role, an optional job description and the experience or education only you can confirm.</p></article>
-                <article><span className="method-index">03</span><h3>Drafted from evidence</h3><p>Edit every line, choose a template and print or save a selectable-text PDF in your browser.</p></article>
+                <LandingStage />
               </div>
             </section>
-            <footer className="landing-footer page-width"><span>cold coffee<span className="brand-period">.</span></span><span>Public GitHub evidence. Browser-local drafts. No account.</span></footer>
+            <LandingSections
+              onStart={() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+                document.getElementById('github-username')?.focus()
+              }}
+            />
           </>
         )}
 
@@ -623,6 +655,10 @@ export default function App() {
       </main>
 
       <footer className="app-footer"><div className="page-width"><span>cold coffee<span className="brand-period">.</span></span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
+
+      <div className="pointer-events-none fixed bottom-5 right-5 z-40 md:inset-x-0 md:flex md:justify-center print:hidden">
+        <FloatingDock items={dockItems} />
+      </div>
 
       {toast && <div className={`toast toast-${toast.kind}`} role="status" aria-live="polite"><span className="toast-icon">{toast.kind === 'success' ? <CheckCircle2 size={17} /> : toast.kind === 'error' ? <CircleHelp size={17} /> : <Sparkles size={16} />}</span><span>{toast.message}</span><button type="button" onClick={() => setToast(null)} aria-label="Dismiss notification"><X size={15} /></button></div>}
       {analysis && draft && <div className="print-area"><ResumePreview profile={analysis.profile} draft={draft} template={template} visibleSections={visibleSections} /></div>}
