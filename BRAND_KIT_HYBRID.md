@@ -9,6 +9,10 @@
 ---
 
 ## 0. Agent contract — read first
+## Mandatory visual-quality companion
+
+Before implementing or reviewing UI, also read **[ANTI_AI_SLOP_DESIGN_DIRECTIVE.md](./ANTI_AI_SLOP_DESIGN_DIRECTIVE.md)**. It is a mandatory companion to this brand kit and defines the anti-generic-AI aesthetic restrictions, visual QA process and production-grade acceptance bar. If a design decision is not explicitly covered there, follow this hybrid brand kit. This companion does not override the exact design tokens or product-truth constraints in this file.
+
 
 1. Follow this file for all new UI and visual work once adopted.
 2. Preserve the GitHub API, evidence provenance, user edits, local persistence, resume generation and browser print behavior unless the task explicitly requests functional change.
