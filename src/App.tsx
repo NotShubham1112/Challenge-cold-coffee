@@ -14,6 +14,7 @@ import RepoExplorer, { type RepoFilters } from './components/RepoExplorer'
 import ResumePreview from './components/ResumePreview'
 import ResumeSheetScale from './components/ResumeSheetScale'
 import { FloatingDock, type FloatingDockItem } from './components/ui/floating-dock'
+import { RainbowButtonDispersion } from './components/ui/rainbow-button-dispersion'
 import {
   analyzeGithubProfile, formatLanguageShare, GitHubApiError, isValidGithubUsername,
   normalizeUsername, type GithubAnalysis, type SkillEvidence,
@@ -538,9 +539,7 @@ export default function App() {
                   <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
                     <span className="username-prefix" aria-hidden="true">github.com /</span>
                     <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="Enter your GitHub username" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
-                    <button type="submit" className="button-primary landing-submit" disabled={analysisLoading}>
-                      <span>Analyze my GitHub</span><ArrowRight size={16} aria-hidden="true" />
-                    </button>
+                    <RainbowButtonDispersion type="submit" label="Analyze my GitHub" disabled={analysisLoading} />
                   </div>
                   {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Free to start · No resume template hunting · Public GitHub data only</p>}
                 </form>
