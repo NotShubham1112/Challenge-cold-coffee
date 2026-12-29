@@ -15,7 +15,7 @@ import ResumePreview from './components/ResumePreview'
 import ResumeSheetScale from './components/ResumeSheetScale'
 import { FloatingDock, type FloatingDockItem } from './components/ui/floating-dock'
 import { RainbowButtonDispersion } from './components/ui/rainbow-button-dispersion'
-import { RippleButtonShaderMatrix } from './components/ui/ripple-button-shader'
+import { RippleButtonShaderPrism } from './components/ui/ripple-button-shader-prism'
 import {
   analyzeGithubProfile, formatLanguageShare, GitHubApiError, isValidGithubUsername,
   normalizeUsername, type GithubAnalysis, type SkillEvidence,
@@ -111,6 +111,7 @@ export default function App() {
   const [visibleSections, setVisibleSections] = useState(DEFAULT_VISIBLE_SECTIONS)
   const [template, setTemplate] = useState<ResumeTemplate>('classic')
   const [activeSection, setActiveSection] = useState<ResumeSection>('summary')
+  const [mobileEditorPane, setMobileEditorPane] = useState<'edit' | 'preview'>('edit')
   const [skillInput, setSkillInput] = useState('')
   const [generationBusy, setGenerationBusy] = useState(false)
   const [restoredWorkspace, setRestoredWorkspace] = useState(false)
@@ -449,12 +450,14 @@ export default function App() {
     : [
         {
           title: 'Home',
+          shortLabel: 'Home',
           icon: <img src="/logo.svg" alt="" className="h-full w-full object-contain" />,
           href: '#',
           onClick: startOver,
         },
         {
           title: 'Explore GitHub',
+          shortLabel: 'GitHub',
           icon: <FolderGit2 className="h-full w-full" />,
           href: '#profile',
           active: screen === 'profile',
@@ -463,6 +466,7 @@ export default function App() {
         },
         {
           title: 'Shape resume',
+          shortLabel: 'Setup',
           icon: <SlidersHorizontal className="h-full w-full" />,
           href: '#setup',
           active: screen === 'setup',
@@ -471,6 +475,7 @@ export default function App() {
         },
         {
           title: 'Review & export',
+          shortLabel: 'Editor',
           icon: <FileText className="h-full w-full" />,
           href: '#editor',
           active: screen === 'editor',
@@ -479,6 +484,7 @@ export default function App() {
         },
         {
           title: 'Start over',
+          shortLabel: 'Reset',
           icon: <RotateCcw className="h-full w-full" />,
           href: '#reset',
           onClick: startOver,
@@ -486,13 +492,13 @@ export default function App() {
       ]
 
   return (
-    <div className={`app-shell screen-${screen} print:pb-0 ${screen === 'landing' ? '' : 'pb-28'}`}>
+    <div className={`app-shell screen-${screen} print:pb-0 ${screen === 'landing' ? '' : 'pb-[calc(6.5rem+env(safe-area-inset-bottom))]'}`}>
 
       <main id="main-content">
         {screen === 'landing' && (
           <>
             <header className="site-header page-width">
-              <RippleButtonShaderMatrix
+              <RippleButtonShaderPrism
                 onClick={() => {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                   document.getElementById('github-username')?.focus()
@@ -679,7 +685,28 @@ export default function App() {
             </div>
             <div className="template-note"><CircleHelp size={14} aria-hidden="true" />All templates use selectable text. Classic ATS is the safest for parsing systems; browser printing is used for PDF export.</div>
 
-            <div className="workspace-layout">
+            <div className="mobile-editor-switch" role="tablist" aria-label="Editor view">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobileEditorPane === 'edit'}
+                className={mobileEditorPane === 'edit' ? 'active' : ''}
+                onClick={() => setMobileEditorPane('edit')}
+              >
+                Edit sections
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobileEditorPane === 'preview'}
+                className={mobileEditorPane === 'preview' ? 'active' : ''}
+                onClick={() => setMobileEditorPane('preview')}
+              >
+                Live preview
+              </button>
+            </div>
+
+            <div className="workspace-layout" data-mobile-pane={mobileEditorPane}>
               <aside className="editor-sidebar" aria-label="Resume sections">
                 <div className="sidebar-label-row"><span className="eyebrow">EDIT A SECTION</span><span className="eyebrow">SHOW</span></div>
                 <nav className="section-navigation" aria-label="Resume editor sections">{SECTION_ORDER.map((section) => <div className={`editor-nav-row${activeSection === section ? ' active' : ''}`} key={section}><button type="button" className="editor-nav-button" onClick={() => setActiveSection(section)} aria-current={activeSection === section ? 'location' : undefined}><span className="section-nav-indicator" />{SECTION_TITLES[section]}</button><input className="section-toggle" type="checkbox" checked={visibleSections[section]} onChange={(event) => setVisibleSections({ ...visibleSections, [section]: event.target.checked })} aria-label={`Show ${SECTION_TITLES[section]} on resume`} /></div>)}</nav>
@@ -716,11 +743,11 @@ export default function App() {
       <footer className="app-footer"><div className="page-width"><span className="app-footer-brand"><img src="/logo.svg" alt="" width={18} height={16} />Resume Enchantment</span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
 
       <div
-        className={`pointer-events-none fixed bottom-5 right-5 z-40 transition-[opacity,translate] duration-300 ease-out md:inset-x-0 md:flex md:justify-center print:hidden ${dockHidden ? 'translate-y-8 opacity-0' : 'translate-y-0 opacity-100'}`}
-        aria-hidden={dockHidden}
-        inert={dockHidden}
+        className={`pointer-events-none fixed inset-x-0 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 flex justify-center px-3 transition-[opacity,translate] duration-200 ease-out md:bottom-5 print:hidden ${screen === 'landing' && dockHidden ? 'md:translate-y-8 md:opacity-0' : 'translate-y-0 opacity-100'}`}
+        aria-hidden={screen === 'landing' && dockHidden ? true : undefined}
+        inert={screen === 'landing' && dockHidden ? true : undefined}
       >
-        <FloatingDock items={dockItems} />
+        <FloatingDock items={dockItems} showMobile={screen !== 'landing'} />
       </div>
 
       {toast && <div className={`toast toast-${toast.kind}`} role="status" aria-live="polite"><span className="toast-icon">{toast.kind === 'success' ? <CheckCircle2 size={17} /> : toast.kind === 'error' ? <CircleHelp size={17} /> : <Sparkles size={16} />}</span><span>{toast.message}</span><button type="button" onClick={() => setToast(null)} aria-label="Dismiss notification"><X size={15} /></button></div>}

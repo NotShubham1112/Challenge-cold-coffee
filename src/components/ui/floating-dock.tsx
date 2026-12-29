@@ -6,7 +6,6 @@
 
 import { Dither } from "@/components/ui/dither";
 import { cn } from "@/lib/utils";
-import { PanelBottomClose } from "lucide-react";
 import {
   AnimatePresence,
   MotionValue,
@@ -20,6 +19,7 @@ import { useRef, useState } from "react";
 
 export type FloatingDockItem = {
   title: string;
+  shortLabel?: string;
   icon: React.ReactNode;
   href: string;
   onClick?: () => void;
@@ -31,15 +31,19 @@ export const FloatingDock = ({
   items,
   desktopClassName,
   mobileClassName,
+  showMobile = true,
 }: {
   items: FloatingDockItem[];
   desktopClassName?: string;
   mobileClassName?: string;
+  showMobile?: boolean;
 }) => {
   return (
     <>
       <FloatingDockDesktop items={items} className={desktopClassName} />
-      <FloatingDockMobile items={items} className={mobileClassName} />
+      {showMobile && (
+        <FloatingDockMobile items={items} className={mobileClassName} />
+      )}
     </>
   );
 };
@@ -51,95 +55,64 @@ const FloatingDockMobile = ({
   items: FloatingDockItem[];
   className?: string;
 }) => {
-  const [open, setOpen] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <div className={cn("pointer-events-auto relative block md:hidden", className)}>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            layoutId={shouldReduceMotion ? undefined : "nav"}
-            className="absolute inset-x-0 bottom-full mb-2 flex flex-col gap-2"
+    <nav
+      aria-label="Mobile navigation"
+      className={cn(
+        "pointer-events-auto flex w-full max-w-[380px] items-center justify-around gap-0.5 overflow-hidden rounded-full border border-[var(--cc-line-strong)]/80 bg-white/80 p-1.5 shadow-[0_12px_32px_-12px_rgba(23,23,23,0.22)] backdrop-blur-md md:hidden dark:border-white/15 dark:bg-neutral-950/80",
+        className,
+      )}
+    >
+      {items.map((item) => {
+        const label = item.shortLabel ?? item.title;
+        const sharedClassName = cn(
+          "relative flex min-h-[46px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10px] font-medium leading-none tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)]",
+          item.active
+            ? "bg-[var(--cc-ink)] text-[var(--cc-on-primary)] dark:bg-neutral-100 dark:text-neutral-950"
+            : "text-[var(--cc-muted)] hover:bg-[var(--cc-hover)]/80 hover:text-[var(--cc-ink)] active:bg-[var(--cc-hover)] dark:text-neutral-400 dark:hover:bg-neutral-800/80 dark:hover:text-neutral-100",
+          item.disabled && "cursor-not-allowed opacity-35 hover:bg-transparent",
+        );
+        const content = (
+          <>
+            <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center" aria-hidden="true">
+              {item.icon}
+            </span>
+            <span className="truncate max-w-full">{label}</span>
+          </>
+        );
+
+        if (item.onClick) {
+          return (
+            <button
+              key={item.title}
+              type="button"
+              disabled={item.disabled}
+              onClick={() => {
+                if (item.disabled) return;
+                item.onClick?.();
+              }}
+              aria-label={item.title}
+              aria-current={item.active ? "page" : undefined}
+              className={sharedClassName}
+            >
+              {content}
+            </button>
+          );
+        }
+
+        return (
+          <a
+            key={item.title}
+            href={item.href}
+            aria-label={item.title}
+            aria-current={item.active ? "page" : undefined}
+            className={sharedClassName}
           >
-            {items.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                exit={
-                  shouldReduceMotion
-                    ? { opacity: 0 }
-                    : {
-                        opacity: 0,
-                        y: 10,
-                        transition: {
-                          delay: idx * 0.05,
-                        },
-                      }
-                }
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0.12 }
-                    : { delay: (items.length - 1 - idx) * 0.05 }
-                }
-              >
-                {item.onClick ? (
-                  <button
-                    type="button"
-                    disabled={item.disabled}
-                    onClick={() => {
-                      if (item.disabled) return;
-                      item.onClick?.();
-                      setOpen(false);
-                    }}
-                    aria-label={item.title}
-                    title={item.title}
-                    aria-current={item.active ? "step" : undefined}
-                    className={cn(
-                      "flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)]",
-                      item.active
-                        ? "bg-violet-600 text-white dark:bg-violet-500 dark:text-white"
-                        : "bg-violet-50 text-[var(--cc-ink)] hover:bg-violet-100 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700",
-                      item.disabled && "cursor-not-allowed opacity-40",
-                    )}
-                  >
-                    <div className="h-4 w-4">{item.icon}</div>
-                  </button>
-                ) : (
-                  <a
-                    href={item.href}
-                    aria-label={item.title}
-                    title={item.title}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--cc-surface-hover)] text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-line-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)] dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-                  >
-                    <div className="h-4 w-4">{item.icon}</div>
-                  </a>
-                )}
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-label={open ? "Close navigation dock" : "Open navigation dock"}
-        aria-expanded={open}
-        className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-violet-50 text-[var(--cc-ink)] transition-colors hover:bg-violet-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
-      >
-        <Dither
-          pattern="waves"
-          colors={["#ddd6fe", "#8b5cf6", "#5b21b6"]}
-          dotSize={1}
-          intensity={0.45}
-          speed={0.9}
-          interactive={false}
-          className="pointer-events-none absolute inset-0 opacity-65 dark:opacity-55 print:hidden"
-        />
-        <PanelBottomClose className="relative z-10 h-4 w-4 text-[var(--cc-ink)] dark:text-neutral-200" />
-      </button>
-    </div>
+            {content}
+          </a>
+        );
+      })}
+    </nav>
   );
 };
 

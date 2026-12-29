@@ -1,0 +1,19 @@
+# Normalize line endings deterministically.
+#
+# The repository stores LF and the working tree uses LF on every platform, so
+# diffs, editors and CI agree and Git stops warning that committed LF files
+# "will be replaced by CRLF". Set with `eol=lf` rather than relying on each
+# machine's core.autocrlf, which differs per developer.
+* text=auto eol=lf
+
+# Binary assets: never normalize or diff as text.
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.webp     binary
+*.ico      binary
+*.woff     binary
+*.woff2    binary
+*.db       binary
+*.db-shm   binary
+*.db-wal   binary
