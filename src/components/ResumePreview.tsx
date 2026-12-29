@@ -4,7 +4,7 @@ import type { GitHubProfile } from '../lib/github'
 import type { ResumeDraft, ResumeSection, ResumeTemplate, UserFact } from '../lib/resume'
 
 const SECTION_LABELS: Record<ResumeSection, string> = {
-  summary: 'Profile', skills: 'Skills', projects: 'Selected projects',
+  summary: 'Summary', skills: 'Skills', projects: 'Selected projects',
   experience: 'Experience', education: 'Education', certifications: 'Certifications',
 }
 
@@ -61,7 +61,6 @@ export default function ResumePreview({ profile, draft, template, visibleSection
 
   const header = (
     <header className="resume-header">
-      <p className="resume-overline">{template === 'technical' ? 'CV / PUBLIC PROFILE' : 'CURRICULUM VITAE'}</p>
       <h1>{personName}</h1>
       {draft.headline && <p className="resume-headline">{draft.headline}</p>}
       <ContactLine profile={profile} />
@@ -106,14 +105,12 @@ export default function ResumePreview({ profile, draft, template, visibleSection
       {template === 'modern' ? (
         <>
           <aside className="resume-sidebar">
-            <p className="resume-sidebar-kicker">COLD COFFEE / RESUME</p>
             <h1>{personName}</h1>
             {draft.headline && <p className="resume-headline">{draft.headline}</p>}
             <ContactLine profile={profile} />
             {skills && <div className="modern-skills-wrap">{skills}</div>}
           </aside>
           <div className="resume-main-column">
-            <p className="resume-overline">CURRICULUM VITAE</p>
             {summary}{projects}{work}{educationSection}{certificationsSection}
           </div>
         </>
