@@ -73,7 +73,7 @@ export default function FloatingDockDemo() {
 
   return (
     <div className={dark ? "dark" : undefined}>
-      <div className="relative isolate flex h-[32rem] w-full flex-col items-center justify-between overflow-hidden rounded-[12px] bg-[var(--cc-paper)] p-6 text-[var(--cc-ink)] transition-colors dark:bg-neutral-950 dark:text-neutral-100">
+      <div className="relative isolate flex h-[32rem] w-full flex-col items-center justify-between overflow-hidden rounded-[12px] border border-violet-200/90 bg-[var(--cc-paper)] p-6 text-[var(--cc-ink)] transition-colors dark:border-violet-900/70 dark:bg-neutral-950 dark:text-neutral-100">
         <Dither
           pattern="horizon"
           colors={["#ddd6fe", "#8b5cf6", "#5b21b6"]}
@@ -98,7 +98,7 @@ export default function FloatingDockDemo() {
             type="button"
             onClick={() => setDark((prev) => !prev)}
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-9 items-center gap-2 rounded-[7px] bg-[var(--cc-surface-hover)] px-3 text-xs font-medium text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-line-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)] dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
+            className="inline-flex h-9 items-center gap-2 rounded-[7px] border border-[var(--cc-line-strong)] bg-[var(--cc-paper)] px-3 text-xs font-medium text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800"
           >
             {dark ? (
               <>
