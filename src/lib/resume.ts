@@ -67,13 +67,16 @@ export function displayDate(value: string | null | undefined): string {
 }
 
 function repoResumeBullets(repo: GitHubRepository): string[] {
+  // The repository description is rendered as the project subtitle in ResumePreview.
+  // Keep bullets limited to distinct GitHub evidence so the same sentence is never printed twice.
   const bullets: string[] = []
-  if (repo.description?.trim()) bullets.push(repo.description.trim())
-  const languages = Object.entries(repo.languages).sort((a, b) => b[1] - a[1]).map(([name]) => name).slice(0, 4)
-  if (languages.length > 0) bullets.push(`GitHub language data: ${languages.join(', ')}.`)
-  if (repo.topics.length > 0) bullets.push(`GitHub topics: ${repo.topics.slice(0, 5).join(', ')}.`)
-  if (repo.stargazers_count > 0) bullets.push(`Public repository with ${repo.stargazers_count} GitHub star${repo.stargazers_count === 1 ? '' : 's'} at time of analysis.`)
-  if (bullets.length === 0) bullets.push(`Public GitHub repository${repo.language ? ` primarily written in ${repo.language}` : ''}.`)
+  const languages = Object.entries(repo.languages)
+    .filter(([, bytes]) => bytes > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([name]) => name)
+    .slice(0, 4)
+  if (languages.length > 0) bullets.push(`Technologies detected in GitHub language data: ${languages.join(', ')}.`)
+  if (repo.topics.length > 0) bullets.push(`Repository topics: ${repo.topics.slice(0, 5).join(', ')}.`)
   return bullets
 }
 
@@ -97,20 +100,20 @@ export function buildResumeDraft(
     .map((skill) => skill.name)
   const readableRole = role.trim() || 'Software Engineer'
   const sources = selectedSkills.slice(0, 5)
-  const bio = analysis.profile.bio?.trim()
-  const profileLine = bio ? `GitHub profile bio: “${bio}”` : ''
-  const repoLine = featured.length
-    ? `Selected public repositories: ${featured.slice(0, 3).map((repo) => repo.name).join(', ')}${featured.length > 3 ? `, and ${featured.length - 3} more` : ''}.`
-    : 'Select the public projects you want a recruiter to see.'
-  const skillsLine = sources.length ? `GitHub evidence includes ${sources.join(', ')}.` : 'Add skills you can verify from your work.'
+  const projectNames = featured.slice(0, 3).map((repo) => repo.name)
+  const projectLine = projectNames.length
+    ? `Selected work includes ${projectNames.join(', ')}${featured.length > 3 ? ` and ${featured.length - 3} more projects` : ''}.`
+    : ''
+  const skillsLine = sources.length
+    ? `GitHub evidence indicates work with ${sources.join(', ')}.`
+    : ''
 
   return {
     headline: readableRole,
     summary: [
-      `Candidate for ${readableRole}, with a portfolio of public GitHub work.`,
-      profileLine,
+      `Targeting ${readableRole} opportunities with a portfolio of selected public GitHub projects.`,
+      projectLine,
       skillsLine,
-      repoLine,
     ].filter(Boolean).join(' '),
     skills: selectedSkills,
     projects: featured.map((repo) => ({
