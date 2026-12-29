@@ -1,664 +1,467 @@
-# Cold Coffee — Brand & UI Design System
+# Cold Coffee — Brand & Product Design System
 
-> **Purpose:** This is the authoritative visual and interaction specification for every agent, designer, and engineer working on Cold Coffee. Read this file before changing UI, styling, components, layouts, or generated documents.
+> **Authoritative source of truth.** Every designer, engineer and coding agent must read this file before changing UI, layout, styling, motion, components or resume documents.
 >
-> **Design reference:** Mobbin (https://mobbin.com/) — use it to understand the quality bar for editorial hierarchy, restrained visual language, content organization, spacing, and interaction polish. Do not copy Mobbin's identity, assets, layouts, copy, or proprietary interface. Build a distinct Cold Coffee product.
-
-**Status:** Active design direction  
-**Product:** Cold Coffee — GitHub evidence in, professional resume out  
-**Primary experience:** Desktop-first, fully responsive web application  
-**Brand attributes:** Editorial · Precise · Calm · Evidence-led · Minimal · Professional
+> **Visual direction:** Mobbin-level product craft and editorial composition, combined with Magic UI's monochrome Dither visual language. Mobbin is a quality benchmark, not an asset or layout source. Dither is a signature visual material, not a reason to cover every screen in animation.
+>
+> **Stack:** Next.js App Router · React · TypeScript · Tailwind CSS v4 · shadcn/ui · Magic UI Dither · Lucide.
+>
+> **Status:** Active — replaces all previous Cold Coffee brand-kit proposals.
 
 ---
 
 ## 1. Brand foundation
 
-### 1.1 Product promise
+### Product
+Cold Coffee turns public GitHub work and user-confirmed experience into a credible, editable professional resume.
 
-Cold Coffee turns a developer's public GitHub activity and project evidence into a credible, editable professional resume.
+### Promise
+**Proof in. Resume out.** Every important claim should be traceable, understandable and reviewable by the person whose name is on the document.
 
-The product should communicate:
+### Brand attributes
+- **Evidence-led:** show where information came from.
+- **Editorial:** confident hierarchy, deliberate composition and strong typography.
+- **Monochromatic:** black, white and carefully controlled greys; Dither provides texture, not rainbow color.
+- **Precise:** consistent alignment, measured spacing and predictable interactions.
+- **Calm:** minimal chrome, no visual urgency and restrained motion.
+- **Human:** clear language, honest limitations and user control.
 
-- **Evidence over claims.** Resume content should be grounded in real repositories, projects, contributions, and user-confirmed information.
-- **Clarity over decoration.** The interface should make complex evidence easy to understand.
-- **Craft over templates.** Every screen and exported document should feel deliberately typeset and composed.
-- **User control.** Users can inspect, select, edit, correct, and export their information.
-- **Trust.** Be transparent about what was found, inferred, generated, and manually supplied.
-
-### 1.2 Brand personality
-
-| Attribute | What it means in the interface |
-|---|---|
-| Editorial | Strong typography, intentional composition, clear reading rhythm |
-| Precise | Consistent alignment, labels, measurements, and predictable behavior |
-| Calm | Neutral colors, low visual noise, restrained motion |
-| Intelligent | Useful evidence summaries and contextual explanations |
-| Approachable | Plain language, helpful empty states, no intimidating jargon |
-| Professional | High-quality resume output and reliable workflows |
-
-### 1.3 Brand principles
-
-1. Content is the hero; UI chrome is secondary.
-2. Every visible element must have a purpose.
-3. Use whitespace to establish hierarchy, not to make the page look empty.
-4. Prefer typography and alignment over boxes, gradients, and shadows.
-5. Use borders to organize related content; do not wrap every element in a card.
-6. Keep controls visually quiet until interaction or state makes them important.
-7. Make data provenance and user edits distinguishable.
-8. Maintain a consistent visual system across landing, discovery, editing, preview, and export.
+### Design principles
+1. Content and evidence take priority over interface decoration.
+2. Typography, composition and contrast create hierarchy.
+3. Dither is used as a recognizable brand signature in a few high-value moments.
+4. Dense information must remain scannable; minimalism must not hide useful data.
+5. Every visual effect must have a reason and a clear fallback.
+6. Product UI and the exported resume are separate design surfaces.
+7. Do not invent evidence, user facts, testimonials, customer logos or metrics.
 
 ---
 
-## 2. Visual direction
+## 2. Art direction
 
-### 2.1 Reference interpretation
+### 2.1 The intended aesthetic
 
-Mobbin is a quality reference for:
+The product should feel like a mature, beautifully typeset design/product tool:
+- Large, direct headlines with tight line-height and controlled line lengths.
+- White and near-white page surfaces.
+- Near-black text and quiet neutral metadata.
+- Deliberate whitespace and asymmetrical editorial layouts.
+- Real product UI previews, repository evidence and resume pages as the primary imagery.
+- Thin separators, compact controls and carefully aligned grids.
+- Selective, high-quality Dither fields that add depth without reducing legibility.
 
-- Clean navigation with a clear information hierarchy.
-- Confident, carefully measured typography.
-- Neutral surfaces and restrained borders.
-- Dense information presented with excellent organization.
-- Product imagery and content previews that carry visual weight.
-- Consistent component behavior and interaction details.
-- A polished responsive experience.
+The marketing experience can be expressive. The working application must remain calm, efficient and information-dense.
 
-Translate these qualities into Cold Coffee's own product context. Do not reproduce a Mobbin page, screenshot gallery, logo, exact layout, wording, or distinctive proprietary assets.
+### 2.2 Signature Dither language
 
-### 2.2 Overall aesthetic
+Magic UI Dither is the signature graphic treatment for Cold Coffee. It creates ordered, Bayer-dithered square-dot fields. Use it as a controlled monochrome texture, image treatment or abstract field.
 
-**Use:** warm-white and white surfaces, near-black text, muted grey metadata, thin borders, compact controls, carefully spaced editorial sections.
+**Default palette**
+- Low: `#D8D8D5`
+- Mid: `#777773`
+- High: `#171717`
 
-**Avoid:** generic AI SaaS styling, neon, glowing gradients, purple-blue gradient backgrounds, glassmorphism, excessive rounded cards, heavy shadows, oversized pill controls, decorative blobs, random illustrations, noisy backgrounds, and gratuitous animation.
+For a reversed dark section:
+- Low: `#383838`
+- Mid: `#A5A5A0`
+- High: `#F5F5F3`
 
-The interface should look designed, not decorated.
+Dither must read as black/white printmaking, halftone, photocopy grain or technical raster—not as a colorful generative gradient.
+
+**Preferred patterns**
+- `horizon`: hero and broad atmospheric fields.
+- `contour` / `ridgeline`: evidence and process sections.
+- `dunes` / `waves`: subtle transitions and broad feature compositions.
+- `eclipse` / `orb`: one focused focal moment when composition requires it.
+- `clouds`: soft, low-intensity texture only.
+
+Do not use all patterns in one page. Pick one primary pattern and at most one supporting pattern per composition.
+
+**Default Dither parameters**
+- `speed={0}` for hero and static brand compositions; animated motion is opt-in.
+- `fps={24}` or lower for any intentionally animated treatment.
+- `dotSize={1}` or `2`, chosen at the actual display size.
+- `intensity={0.25–0.55}` for background texture; higher values only for dedicated image/visual treatments.
+- `interactive={false}` by default. Pointer interaction is optional and must never be required to understand content.
+- Use the three-stop monochrome palette above; no arbitrary accent hues.
+
+**Layering and legibility**
+- Dither is a decorative layer behind content, never the content itself.
+- Put the Dither layer in a positioned, isolated, overflow-hidden parent.
+- Keep text on a clean surface or add a solid/near-solid text scrim where needed.
+- Never put low-contrast body copy, form labels, inputs, buttons or navigation directly over a busy field.
+- Dither must not intercept pointer events or keyboard interaction.
+- Provide a static CSS background fallback if WebGL/canvas rendering is unavailable.
+- Honor `prefers-reduced-motion`; pause animation when the element is offscreen where practical.
+- Test GPU cost, battery use, mobile thermals and browser support. Do not mount multiple continuously animated canvases.
+
+**Where Dither belongs**
+- Landing hero: one large restrained signature field, composed around—not behind—the main copy and GitHub input.
+- Marketing/product showcase: one or two real product screenshots or document previews with Dither used as a frame, crop or background.
+- Process/feature section: optional static Dither motif to create a section transition.
+- Empty or success states: a small static motif only when it reinforces the meaning.
+
+**Where Dither does not belong**
+- Repository rows, filters, tables, forms or dense evidence lists.
+- Resume editor controls and navigation.
+- Resume paper, PDF output or ATS document content.
+- Every card, every section or every page.
+- Loading states that hide actual progress.
+- As a replacement for product screenshots, evidence or meaningful content.
+
+### 2.3 Avoid
+
+No purple/blue gradients, neon, glowing borders, glassmorphism, blurred color blobs, colorful particle fields, generic AI illustrations, decorative sparkles, random 3D objects, fake terminal windows, gratuitous parallax, excessive cards, heavy shadows, giant pill controls or perpetual motion.
+
+Do not reproduce Mobbin's logo, proprietary copy, screenshots, exact page layout or assets.
 
 ---
 
-## 3. Color system
+## 3. Color tokens
 
-Use the following tokens as the source of truth. Do not introduce one-off colors when an existing token works.
+The core UI is deliberately monochrome. Semantic colors are reserved for state communication.
 
-### 3.1 Core tokens
+| Token | Value | Use |
+|---|---|---|
+| `--cc-ink` | `#171717` | Primary text and icons |
+| `--cc-ink-soft` | `#40403E` | Secondary emphasis |
+| `--cc-muted` | `#686864` | Supporting text |
+| `--cc-tertiary` | `#858580` | Non-essential metadata only |
+| `--cc-paper` | `#FFFFFF` | Main surfaces |
+| `--cc-canvas` | `#FAFAF9` | Page background |
+| `--cc-subtle` | `#F3F3F1` | Grouped surfaces |
+| `--cc-hover` | `#EBEBE8` | Hover/pressed neutral surface |
+| `--cc-line` | `#E5E5E2` | Separators |
+| `--cc-line-strong` | `#CFCFCA` | Inputs and strong boundaries |
+| `--cc-primary` | `#171717` | Primary action |
+| `--cc-primary-hover` | `#303030` | Primary hover |
+| `--cc-on-primary` | `#FFFFFF` | Text on primary |
+| `--cc-success` | `#286343` | Success only |
+| `--cc-success-bg` | `#EDF4EF` | Success surface |
+| `--cc-warning` | `#805600` | Actionable warning |
+| `--cc-warning-bg` | `#FFF5DF` | Warning surface |
+| `--cc-danger` | `#B42318` | Errors/destructive states |
+| `--cc-danger-bg` | `#FDEDEC` | Error surface |
+| `--cc-focus` | `#315E9E` | Visible keyboard focus |
 
-| Token | Hex | Usage |
-|---|---:|---|
-| `--ink` | `#171717` | Primary text, strong icons |
-| `--ink-soft` | `#40403E` | Secondary headings and body emphasis |
-| `--muted` | `#777773` | Supporting text |
-| `--muted-light` | `#A09F9A` | Tertiary metadata; never essential information |
-| `--paper` | `#FFFFFF` | Main cards, inputs, panels |
-| `--canvas` | `#FAFAF9` | Application page background |
-| `--warm` | `#F5F5F3` | Quiet grouped surfaces |
-| `--line` | `#E9E9E6` | Default separators and borders |
-| `--line-dark` | `#D9D9D4` | Stronger borders and input outlines |
-| `--accent` | `#242424` | Primary interactive emphasis |
-| `--accent-dark` | `#000000` | Hover/strong emphasis where appropriate |
-| `--accent-pale` | `#F1F1EF` | Selected/quiet emphasis surface |
-| `--green` | `#386B4C` | Success states only |
-| `--green-pale` | `#EDF4EF` | Success background only |
+### Color rules
+- Do not use Dither's palette as a new semantic status system.
+- Never use green, amber or red decoratively.
+- Essential text must meet WCAG 2.1 AA contrast.
+- `--cc-tertiary` is never suitable for essential labels or instructions.
+- Selected state uses neutral fill plus a clear indicator; not color alone.
+- Dark footer/sections may use `#171717` with white text, but keep them limited.
 
-### 3.2 Semantic color rules
-
-- Primary actions: near-black background with white text.
-- Secondary actions: white or transparent background, neutral border, dark text.
-- Hover: subtle neutral surface shift; do not introduce bright accent colors.
-- Focus: visible neutral outline or ring with sufficient contrast.
-- Success: restrained green, used only when something genuinely succeeded.
-- Warning: muted amber only when a user needs to take action.
-- Error: accessible red for errors, invalid fields, and destructive consequences.
-- Disabled: lower contrast but still readable; never communicate disabled state by color alone.
-- Selection: subtle grey fill plus a clear selected indicator.
-- Do not use green as a generic decorative accent or imply AI confidence with arbitrary colors.
-
-### 3.3 Surface hierarchy
-
-1. Canvas: `#FAFAF9`
-2. Main content surface: `#FFFFFF`
-3. Quiet grouped surface: `#F7F7F5` or `#F5F5F3`
-4. Borders: `#E9E9E6`
-5. Strong borders: `#D9D9D4`
-
-Do not stack multiple nested surface treatments without a clear information-architecture reason.
+### Dither CSS tokens
+```css
+:root {
+  --dither-low: #D8D8D5;
+  --dither-mid: #777773;
+  --dither-high: #171717;
+}
+.dark {
+  --dither-low: #383838;
+  --dither-mid: #A5A5A0;
+  --dither-high: #F5F5F3;
+}
+```
 
 ---
 
 ## 4. Typography
 
-Typography is one of the defining parts of the brand. Treat it as a system, not a collection of arbitrary font sizes.
+### Font roles
+- **Primary UI/display:** DM Sans, or Geist Sans if the Next.js implementation already standardizes on Geist. Choose one primary family and use it consistently; do not mix both in the same UI.
+- **Editorial accent:** Instrument Serif, used sparingly for one short phrase or a deliberate display contrast.
+- **Technical:** Geist Mono or system monospace for code, repository identifiers and machine-readable values.
 
-### 4.1 Font families
+### Type scale
+| Role | Desktop | Mobile | Weight / line-height |
+|---|---:|---:|---|
+| Marketing hero | 64–88px | 42–56px | 500–600 / 0.94–1.02 |
+| Page title | 40–52px | 32–40px | 500–600 / 1.02–1.12 |
+| Section title | 24–32px | 22–26px | 500–600 / 1.15–1.25 |
+| Panel/list title | 14–16px | 14–16px | 550–650 / 1.35 |
+| Body | 14–16px | 14–16px | 400–500 / 1.55–1.7 |
+| Supporting | 12–13px | 12–13px | 400–500 / 1.5 |
+| Label | 12–13px | 12–13px | 500–600 / 1.3 |
+| Metadata | 11–12px | 11–12px | 400–500 / 1.4 |
 
-- **Primary UI family:** DM Sans.
-- **Editorial accent family:** Instrument Serif.
-- **Monospace:** system monospace stack for code, technical identifiers, and compact machine-readable values.
+Rules:
+- Use tight tracking only for display headlines, typically `-0.04em` to `-0.065em`.
+- Use tabular numerals for counts, dates and metrics.
+- Do not use tiny metadata to fit a layout; reflow instead.
+- Instrument Serif is not for form labels, navigation, dense body copy or resume body text.
+- Load fonts with `next/font` where practical to avoid layout shift and external font dependency.
 
-Recommended CSS:
+---
 
-```css
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap');
+## 5. Layout and spacing
 
-:root {
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'SFMono-Regular', Consolas, monospace;
-}
+### Grid
+- Marketing content max width: 1200–1280px.
+- Application content max width: 1240px.
+- Reading/editorial width: 680–760px.
+- Resume preview: preserve true A4/Letter aspect and document dimensions.
+- Desktop page gutter: 40–56px.
+- Mobile gutter: 18–24px.
+- Navigation height: 64–72px.
+
+### Spacing
+Use a 4px base scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96.
+
+Use 16–24px for compact control groups, 24–32px for panel groups, 48–64px for section transitions and 80–112px for marketing section spacing. Avoid arbitrary gaps and oversized padding.
+
+### Responsive breakpoints
+- Narrow mobile: <= 360px.
+- Mobile: 361–679px.
+- Tablet: 680–959px.
+- Desktop: 960–1279px.
+- Wide: >= 1280px.
+
+Reflow columns before shrinking typography. No horizontal overflow. Sticky actions must never cover form controls, mobile keyboard focus or resume content.
+
+---
+
+## 6. Shape, borders and elevation
+
+| Element | Radius |
+|---|---:|
+| Inputs/buttons | 7px |
+| Menus/popovers | 8px |
+| Small content surfaces | 8px |
+| Main panels | 10px |
+| Marketing showcase frame | 10–14px |
+| Tags | 5px |
+
+Use 1px neutral borders. Prefer open layouts, rules and whitespace over wrapping everything in a card. Shadows are exceptional: menus, overlays and the resume sheet only. No colored shadows or glows.
+
+---
+
+## 7. shadcn/ui system
+
+Use shadcn/ui as the component foundation, not as an unmodified visual theme.
+
+- Keep component source in the repository and customize locally.
+- Use Radix semantics, keyboard behavior and accessibility primitives.
+- Use `class-variance-authority` for component variants where appropriate.
+- Use the existing `cn()` utility and Tailwind CSS v4 conventions.
+- Use Lucide icons consistently; no emoji as UI icons.
+- Use CSS variables as the single source of truth; map shadcn semantic tokens to the Cold Coffee tokens.
+- Do not install a second component framework or duplicate primitives.
+- Keep the existing Next.js App Router architecture. Prefer Server Components by default; use Client Components only for state, browser APIs, canvas/WebGL and interactive controls.
+- Dither is a client-side visual layer. Isolate it in a small client component; do not turn an entire page into a Client Component merely to render it.
+- Do not use shadcn's default large radii, purple accent themes or default demo styling without adapting them.
+
+### Component guidance
+- Button: 40–44px height, 7px radius, near-black primary.
+- Input: 44–48px height, white surface, 1px neutral border.
+- Select/Popover/Dropdown: compact, clear focus and selection.
+- Tabs: quiet underline or subtle neutral fill; no oversized pills.
+- Dialog/Sheet: clear title, description, focus handling and close behavior.
+- Tooltip: only for icon-only or ambiguous controls.
+- Skeleton: match final geometry to prevent layout shift.
+- Toast: short, actionable and non-blocking.
+
+---
+
+## 8. Magic UI Dither integration contract
+
+Install through the Magic UI/shadcn registry using the documented component source:
+```bash
+npx shadcn@latest add @magicui/dither
 ```
 
-If external font loading fails, the fallback stack must preserve readable layout. Avoid layout shifts by choosing sensible fallbacks and testing font-loading behavior.
+Before installation, inspect the retrieved registry source, package dependencies and peer requirements through the connected Magic UI MCP. Do not assume the CLI output is production-ready without reviewing it.
 
-### 4.2 Font roles
+Implementation rules:
+1. Import from the local component path, typically `@/components/ui/dither`.
+2. Dither fills its nearest positioned parent; parent must be `relative isolate overflow-hidden`.
+3. Supply the monochrome tokens from section 3.
+4. Set `pointer-events-none` on decorative layers and keep interactive UI above them.
+5. Prefer `speed={0}` for static marketing compositions.
+6. Limit the page to one active animated Dither surface at a time unless profiling proves more are safe.
+7. Use a static CSS fallback and avoid rendering Dither in print.
+8. Test WebGL/canvas fallback, GPU load, mobile battery use and reduced motion.
+9. Never use Dither to hide missing content or simulate actual GitHub data.
+10. Do not apply Dither to the resume paper or exported PDF.
 
-| Role | Family | Weight | Typical size | Line height |
-|---|---|---:|---:|---:|
-| Landing hero | DM Sans | 500–550 | 64–96 px desktop | 0.94–1.02 |
-| Hero editorial accent | Instrument Serif | 400 | Inherit hero size | 0.95–1.0 |
-| Page title | DM Sans | 500–550 | 40–56 px | 1.0–1.12 |
-| Section title | DM Sans | 500–600 | 21–28 px | 1.15–1.3 |
-| Card/list title | DM Sans | 600–650 | 12–15 px | 1.35–1.5 |
-| Body | DM Sans | 400–450 | 13–15 px | 1.6–1.8 |
-| Supporting copy | DM Sans | 400 | 11–12 px | 1.55–1.75 |
-| Label | DM Sans | 550–600 | 10–12 px | 1.3–1.45 |
-| Eyebrow | DM Sans | 600 | 9–10 px | 1.3 |
-| Metadata | DM Sans | 400–500 | 9–11 px | 1.4 |
-| Code/technical data | Monospace | 400–500 | 10–12 px | 1.5 |
+Suggested usage:
+```tsx
+<div className="relative isolate overflow-hidden bg-white">
+  <Dither
+    pattern="horizon"
+    colors={["var(--dither-low)", "var(--dither-mid)", "var(--dither-high)"]}
+    dotSize={1}
+    intensity={0.35}
+    speed={0}
+    interactive={false}
+    className="pointer-events-none absolute inset-0"
+  />
+  <div className="relative z-10">{/* readable content */}</div>
+</div>
+```
 
-These are starting ranges, not permission to use every size on every screen. Establish a small consistent scale per page.
-
-### 4.3 Typography rules
-
-- Use tight negative tracking for large headlines: approximately `-0.055em` to `-0.085em`.
-- Body copy should have comfortable line length and generous line height.
-- Use Instrument Serif sparingly: one editorial phrase, a short emphasis, or a deliberate display moment. Do not use it for navigation, form labels, metadata, or long body copy.
-- Avoid excessive font weights. Most screens should work with 400, 500, 600, and 700.
-- Never shrink essential text to make a layout fit. Reflow the layout instead.
-- Use tabular numerals for counts, scores, dates, and statistics where alignment matters.
-- Do not use uppercase tracking-heavy labels for entire paragraphs. Reserve uppercase for short eyebrows and compact metadata.
-- Maintain a clear difference between page title, section title, body, and metadata.
-
----
-
-## 5. Layout, grid, and spacing
-
-### 5.1 Layout principles
-
-- Use a consistent centered content container.
-- Align navigation, page headings, and primary content to the same grid.
-- Prefer editorial split layouts when there is a meaningful primary/secondary relationship.
-- Use full-width separators to mark section transitions.
-- Avoid unnecessary sidebars on simple tasks.
-- Keep reading widths controlled; do not stretch long paragraphs across the entire desktop viewport.
-- Use asymmetric composition only when it improves hierarchy and remains balanced.
-
-### 5.2 Container widths
-
-| Context | Recommended width |
-|---|---:|
-| Main marketing content | 1160–1240 px |
-| Navigation inner container | 1240–1320 px |
-| Standard application content | 1120–1200 px |
-| Long-form reading/editor | 900–1120 px |
-| Resume preview | Preserve actual document proportions |
-| Mobile | Viewport width minus 32–40 px |
-
-Use fluid sizing with `min()`, `max()`, and `clamp()` where appropriate. Avoid hard-coded desktop widths that overflow smaller screens.
-
-### 5.3 Spacing scale
-
-Use a 4 px base unit.
-
-| Token | Value | Typical use |
-|---|---:|---|
-| `space-1` | 4 px | Icon/text micro-gap |
-| `space-2` | 8 px | Compact control spacing |
-| `space-3` | 12 px | Label and field spacing |
-| `space-4` | 16 px | Standard component spacing |
-| `space-5` | 20 px | Compact section spacing |
-| `space-6` | 24 px | Panel padding |
-| `space-8` | 32 px | Section grouping |
-| `space-10` | 40 px | Major content separation |
-| `space-12` | 48 px | Section transitions |
-| `space-16` | 64 px | Large editorial spacing |
-| `space-20` | 80 px | Hero/major section spacing |
-| `space-24` | 96 px | Large desktop-only breathing room |
-
-Use fewer, more consistent gaps rather than arbitrary values on every component.
-
-### 5.4 Responsive breakpoints
-
-Use the project's existing breakpoint conventions if they are already established. Otherwise:
-
-- Small mobile: below 480 px.
-- Mobile: below 680 px.
-- Tablet: 680–900 px.
-- Desktop: above 900 px.
-- Wide desktop: above 1280 px.
-
-At smaller widths:
-
-- Collapse multi-column editorial layouts into a single column.
-- Keep primary actions visible and reachable.
-- Do not horizontally overflow tables, repository lists, or editor controls.
-- Preserve readable typography and comfortable tap targets.
-- Simplify decorative composition before reducing content size.
-- Keep navigation usable without clipping or wrapping into awkward rows.
+This is a usage pattern, not a requirement to use Dither behind every hero or section.
 
 ---
 
-## 6. Shape, borders, and elevation
+## 9. Product surfaces
 
-### 6.1 Radius scale
+### 9.1 Marketing landing page
+- Quiet, compact navigation.
+- Large, direct headline and short explanatory copy.
+- GitHub username input and primary CTA visible in the first viewport on common laptop sizes.
+- Dither as one signature composition, not a full-page wallpaper.
+- Use real screenshots or faithful UI built from real product components to demonstrate discovery, evidence and resume output.
+- Editorial sections with alternating composition, open space and restrained separators.
+- Social proof only when real and attributable.
+- Dark footer may anchor the page.
 
-| Component | Radius |
-|---|---:|
-| Small icon button | 7 px |
-| Input/control | 7 px |
-| Standard button | 7 px |
-| Small evidence surface | 7–8 px |
-| Main panel | 9–10 px |
-| Hero/feature surface | 10–12 px |
-| Avatar | 10–12 px or circular when appropriate |
-| Pills/tags | 5–6 px |
+### 9.2 GitHub profile and repository discovery
+- Prioritize profile identity and a compact evidence summary.
+- Repository list is the primary content, not a grid of cards.
+- Search, sort, language and fork filters remain visible and understandable.
+- Repository name is prominent; description is secondary; metadata is readable.
+- Selected repositories are clearly marked and summarized persistently.
+- Evidence inspector separates actual GitHub facts, inferred skills and user statements.
+- Show partial enrichment and API limits honestly.
+- Never mix actual language byte counts with fallback values or present incomplete coverage as complete.
 
-Do not make every element a pill. Avoid excessively rounded 20–32 px cards unless there is a compelling content-specific reason.
+### 9.3 Resume setup
+- Progressive disclosure for role, job description, selected repositories and user-provided facts.
+- Show why each input matters.
+- Keep the next action accessible without hiding fields behind a floating bar.
+- Preserve values on errors and navigation.
+- Distinguish GitHub-derived facts from manually supplied facts.
 
-### 6.2 Borders
+### 9.4 Resume editor
+- Desktop: editing controls and document preview share a balanced workspace; avoid a cramped three-column layout at intermediate widths.
+- Mobile: explicit Edit and Preview modes; keep save/export reachable and do not stack two excessively long panes.
+- Show generated vs user-edited content without visual noise.
+- Preserve editing, ordering, visibility, templates, local persistence and export functionality.
+- Do not place Dither behind controls or document content.
 
-- Default border: 1 px solid `var(--line)`.
-- Strong border: 1 px solid `var(--line-dark)`.
-- Use separators for lists and editorial sections.
-- Avoid multiple nested borders around the same content.
-- Selected states should use a subtle surface change and a clear state indicator.
-
-### 6.3 Shadows
-
-Shadows are exceptional, not the default.
-
-- Most surfaces: no shadow.
-- Floating menus or sticky action bars: very subtle shadow.
-- Hero preview surface: a low-opacity, broad shadow may be used.
-- Never use colored glows, neon shadows, or large dark drop shadows.
-- Use borders and surface contrast before adding elevation.
+### 9.5 Resume document and export
+The resume is a separate document system:
+- ATS-conscious, selectable text and semantic document structure.
+- Professional typography, hierarchy, margins and page breaks.
+- No Dither, halftone backgrounds, decorative raster effects, gradients, skill bars or ornamental icons.
+- Maintain consistency between preview and PDF.
+- Validate one-page and multi-page documents with realistic long content.
 
 ---
 
-## 7. Components and interaction patterns
+## 10. Motion and interaction
 
-### 7.1 Navigation
-
-- Quiet, compact, and predictable.
-- White/warm-white translucent surface only if backdrop blur does not reduce readability.
-- Thin bottom border.
-- Brand mark and wordmark should have clear visual priority.
-- Workflow progress should be secondary to the brand and page content.
-- Active step: dark text and a filled or clearly outlined indicator.
-- Completed step: restrained neutral indicator.
-- Inactive step: muted but legible.
-- Mobile navigation must not crowd the brand or force clipped labels.
-
-### 7.2 Buttons
-
-**Primary**
-- Near-black background, white text.
-- Height approximately 42–46 px.
-- Radius 7 px.
-- Medium/semibold text, approximately 12–13 px.
-- Clear hover, focus, active, disabled, and loading states.
-
-**Secondary**
-- White or transparent surface.
-- Neutral border.
-- Dark text.
-- Same height and radius as primary buttons when paired.
-
-**Tertiary/text**
-- No heavy container.
-- Use for low-priority actions.
-- Provide a clear hover/focus state.
-
-Rules:
-- Button labels should describe the action with concise verbs.
-- Do not use multiple competing primary buttons in one visual region.
-- Never use a button for navigation if a link is semantically correct.
-- Disabled controls must communicate why they are unavailable when that is not obvious.
-- Loading state must prevent accidental duplicate submissions and preserve layout dimensions.
-
-### 7.3 Inputs and forms
-
-- White background, 1 px neutral border, 7 px radius.
-- Label above input, not only placeholder text.
-- Clear focus ring/border.
-- Error message directly adjacent to the affected field.
-- Helper text should explain format, expectations, or consequences.
-- Preserve typed input after validation errors.
-- Use appropriate input types and autocomplete attributes.
-- Do not rely on placeholder text as the only label.
-- Ensure keyboard navigation and visible focus.
-
-### 7.4 Cards and panels
-
-Cards are for meaningful grouping, not decoration.
-
-Use panels for:
-- A live resume preview.
-- A focused form section.
-- A meaningful evidence summary.
-- A distinct task area.
-
-Do not use a card for every heading, paragraph, list, statistic, or small label. Prefer open layouts and dividers where they create better hierarchy.
-
-### 7.5 Repository rows
-
-Repository discovery is a high-information task. Optimize for scanability:
-
-- Repository name is the strongest text element in each row.
-- Description is secondary and limited to a readable line count.
-- Language, stars, forks, update date, and other metadata are quiet.
-- Selection state is obvious without overwhelming the row.
-- Evidence details can expand progressively rather than appearing all at once.
-- Keep repository rows aligned and consistent.
-- Avoid turning each row into a large floating card.
-
-### 7.6 Tags and chips
-
-- Small, neutral, low-contrast surfaces.
-- Compact horizontal and vertical padding.
-- Use for languages, topics, statuses, and evidence categories.
-- Avoid large colorful tag collections.
-- Do not use a chip when plain metadata is clearer.
-
-### 7.7 Feedback and status
-
-- Toasts should be concise and actionable.
-- Success should confirm the completed action.
-- Errors should state what failed and how to recover when possible.
-- Warnings should be reserved for meaningful risk or missing information.
-- Never display success before the underlying operation succeeds.
-- Do not expose internal stack traces, API keys, or sensitive provider details in the UI.
-
-### 7.8 Loading, empty, and error states
-
-Every async view must have designed states:
-
-- Loading: stable skeletons or concise progress indicators; avoid layout shifts.
-- Empty: explain why there is no content and provide a next action.
-- Error: explain what failed in user language and offer retry/recovery.
-- Partial data: show what is available and clearly label what is missing.
-- No state should rely solely on a spinner with no context for a long operation.
-
-### 7.9 Motion
-
-- Motion should explain state changes, not decorate the page.
-- Prefer 120–220 ms for small transitions.
-- Use restrained easing.
-- Avoid parallax, spring-heavy interactions, floating elements, and continuous ambient animation.
+- Micro-interactions: 120–180ms.
+- Panel/disclosure transitions: 160–220ms.
+- Avoid spring-heavy motion, parallax and continuously moving backgrounds.
+- Dither animation is opt-in; static is the default.
 - Respect `prefers-reduced-motion`.
-- Never animate layout in a way that causes content to jump or controls to move away from the pointer.
+- Avoid layout shifts and moving targets.
+- All controls require hover, focus-visible, active, disabled and loading states as applicable.
+- All async operations require loading, empty, partial, error and retry states.
 
 ---
 
-## 8. Product-specific art direction
+## 11. Voice and content
 
-### 8.1 Landing page
+Voice: direct, intelligent, candid and calm.
 
-Goal: immediately communicate the product's value and invite a GitHub username.
+Prefer:
+- “Analyze profile”
+- “Select repositories”
+- “Evidence found”
+- “Drafted from repository evidence”
+- “Edited by you”
+- “Download PDF”
+- “Some repositories could not be analyzed”
 
-Composition:
-- Quiet top navigation.
-- Editorial hero with one dominant headline.
-- One short explanatory paragraph.
-- GitHub username input and one primary action.
-- A carefully composed product/evidence preview that demonstrates the transformation.
-- A concise process section below the hero.
-- Minimal footer.
-
-Rules:
-- The headline should be the visual anchor.
-- Avoid a generic centered SaaS hero with a gradient blob.
-- Use an editorial split layout when the preview adds real explanatory value.
-- Do not make the preview more visually dominant than the core call to action.
-- Do not invent metrics, testimonials, customer logos, or performance claims.
-- Use real product UI or faithful interface representations rather than unrelated stock imagery.
-
-### 8.2 GitHub profile and repository discovery
-
-Goal: help users inspect their profile and select relevant evidence.
-
-Composition:
-- Profile overview with avatar, name, handle, bio, and relevant facts.
-- Compact evidence summary.
-- Skills/languages presented as organized metadata.
-- Repository list with clear selection affordances.
-- Progressive disclosure for deeper evidence.
-- Clear next-step action.
-
-Rules:
-- Make evidence provenance understandable.
-- Do not imply that stars, commits, or repository count alone prove expertise.
-- Do not overstate inferred skills.
-- Keep list rows compact and aligned.
-- Make selected and excluded repositories easy to distinguish.
-
-### 8.3 Resume setup and editing
-
-Goal: help users correct and improve the generated resume without fighting the UI.
-
-Composition:
-- Clear page title and brief context.
-- Focused, logically grouped form sections.
-- Consistent labels and field spacing.
-- Clear distinction between generated content and user edits.
-- Save/continue actions with predictable placement.
-- Avoid excessive panel nesting.
-
-Rules:
-- Editing must feel like a professional writing tool.
-- Preserve user-entered content.
-- Make provenance visible where useful, not noisy.
-- Provide helpful validation without interrupting the workflow.
-- Do not silently replace user edits with regenerated content.
-
-### 8.4 Live resume preview
-
-Goal: show the actual document users will export.
-
-Rules:
-- Preview should use real document dimensions and proportions.
-- Keep document typography independent from the web-app typography where necessary.
-- Avoid browser UI decorations inside the document preview.
-- Ensure preview and exported PDF are visually consistent.
-- Keep preview readable at the supported zoom levels.
-- Do not use a screenshot of a resume as the final PDF source; generate a real selectable-text document.
-- Validate page breaks, margins, font embedding/fallback, and overflow.
-
-### 8.5 Exported resume
-
-The resume is a separate document design system, but it must share the brand's values: clarity, restraint, precision, and typographic craft.
-
-Document rules:
-- Professional, ATS-conscious structure.
-- Clear section hierarchy.
-- Consistent date and location formatting.
-- Readable body text and predictable margins.
-- No decorative graphics that interfere with parsing.
-- Avoid skill-rating bars, star ratings, arbitrary proficiency percentages, and unnecessary icons.
-- Use meaningful bullets with evidence and outcomes.
-- Do not invent employment, education, skills, dates, metrics, or accomplishments.
-- Ensure text is selectable and machine-readable.
-- Test one-page and multi-page outputs with realistic long content.
+Avoid career hype, generic AI claims, guaranteed ATS promises, fake metrics and unsubstantiated expertise labels.
 
 ---
 
-## 9. Content and microcopy
+## 12. Accessibility and performance
 
-### 9.1 Voice
-
-- Clear, direct, intelligent, and calm.
-- Helpful without sounding overly enthusiastic.
-- Confident without making unsupported promises.
-- Use familiar developer language where useful.
-- Explain technical concepts in plain language when the user needs to act.
-
-### 9.2 Writing rules
-
-- Prefer short sentences.
-- Use action-oriented button labels.
-- Use sentence case for headings and controls.
-- Avoid unnecessary exclamation marks.
-- Avoid generic phrases such as "Unlock your potential", "Supercharge your career", "Revolutionary AI", and "The future of resumes".
-- Do not claim a resume is guaranteed to pass ATS systems.
-- Distinguish generated suggestions from verified facts.
-- Be explicit when data is missing or inferred.
-
-### 9.3 Example microcopy
-
-| Context | Preferred |
-|---|---|
-| GitHub input label | GitHub username |
-| Primary action | Analyze profile |
-| Repository selection | Select repositories |
-| Evidence status | Evidence found |
-| Generated content | Generated from repository evidence |
-| Manual correction | Edited by you |
-| Export action | Download PDF |
-| Retry action | Try again |
-| Missing data | No public information found |
-| Partial analysis | Some repositories could not be analyzed |
-
-Treat these as examples, not fixed copy if the existing product flow requires different wording.
+- WCAG 2.1 AA contrast for text and controls.
+- Keyboard access and visible focus.
+- Programmatic labels and semantic headings.
+- Icon-only controls have accessible names.
+- Touch targets aim for 44×44px.
+- Browser zoom and text scaling must work.
+- Reduced-motion preference is honored.
+- Dither is decorative and hidden from assistive technology (`aria-hidden="true"`).
+- Dither never blocks interaction or degrades readability.
+- Avoid multiple active WebGL contexts; lazy-load below-the-fold effects.
+- Respect data-saving/performance preferences where possible.
+- Provide a non-WebGL fallback.
 
 ---
 
-## 10. Accessibility and usability requirements
+## 13. Implementation and quality gates
 
-Accessibility is part of visual quality, not a later enhancement.
+Before UI work:
+1. Read this file and inspect the actual source code.
+2. Inspect Magic UI MCP registry source before integrating Dither.
+3. Preserve GitHub API contracts, evidence provenance, Supabase/auth behavior if present, resume generation, editing, local persistence and PDF export.
+4. Do not change business logic during a visual-only task unless a verified defect requires it and is separately tested.
+5. Do not add mock data, fake content or invented metrics.
+6. Use existing design tokens and shadcn primitives; no parallel design system.
+7. Do not append CSS override piles; refactor the owning component.
+8. Do not expose secrets or browser-side privileged keys.
+9. Test desktop, tablet, mobile and narrow mobile.
+10. Capture and inspect screenshots of every major stage, including print output.
+11. Run `npm run typecheck`, `npm test` and `npm run build`.
+12. Verify the complete GitHub-to-resume-to-PDF workflow.
 
-- Meet WCAG 2.1 AA contrast requirements for text and interactive controls.
-- Do not use color as the only state indicator.
-- All functionality must be keyboard accessible.
-- Provide visible focus indicators.
-- Use semantic HTML elements and correct heading order.
-- Associate every form control with a programmatic label.
-- Provide accessible names for icon-only buttons.
-- Ensure interactive targets are comfortably usable; aim for at least 44 × 44 px on touch interfaces where practical.
-- Support browser zoom and text scaling.
-- Respect reduced-motion preferences.
-- Announce meaningful async status updates to assistive technology.
-- Ensure errors are associated with the relevant field.
-- Avoid focus traps except in correctly implemented modal dialogs.
-- Do not remove outlines without providing an equally visible replacement.
+### Required viewport QA
+- 1440×900
+- 1280×800
+- 768×1024
+- 390×844
+- 320×740
 
----
-
-## 11. Responsive quality requirements
-
-### Desktop
-
-- Use editorial split layouts and multi-column content when useful.
-- Maintain consistent content alignment.
-- Keep long-form text at a readable measure.
-- Ensure the editor and preview have enough room to work side by side.
-
-### Tablet
-
-- Reduce column count before shrinking text.
-- Maintain comfortable panel spacing.
-- Keep navigation and primary actions accessible.
-- Avoid cramped editor/preview combinations.
-
-### Mobile
-
-- Use a single-column flow.
-- Preserve a clear heading and action hierarchy.
-- Make inputs and buttons full-width where appropriate.
-- Keep repository metadata compact but readable.
-- Put secondary information behind progressive disclosure if necessary.
-- Do not let sticky bars cover content or keyboard input.
-- Ensure the resume preview can be zoomed or scrolled without breaking the page.
-- Test narrow screens, not only standard phone widths.
+### Definition of done
+Cold Coffee must be immediately recognizable through its confident typography, monochrome editorial composition and carefully used Dither signature. The product remains fast, legible, accessible, evidence-led and functionally complete. The resume remains a professional document, not a branded poster.
 
 ---
 
-## 12. Design implementation rules for coding agents
-
-**Read this section before making any code change.**
-
-1. Read this file and inspect the existing implementation before changing UI.
-2. Preserve existing business logic, API contracts, GitHub integration, authentication, resume generation, editing behavior, and PDF export unless the task explicitly requests functional changes.
-3. Reuse existing components and design tokens. Do not create a parallel design system.
-4. Centralize repeated values as CSS variables or theme tokens.
-5. Do not append endless CSS overrides to fix specificity problems. Refactor the original component styles when practical.
-6. Avoid broad global selectors that unintentionally alter unrelated components.
-7. Do not introduce a new UI library, icon library, animation package, or font dependency without a clear need.
-8. Do not replace real content with mock data to improve the appearance.
-9. Do not add fake statistics, testimonials, logos, or sample user information that could be mistaken for real data.
-10. Use the existing icon system. Keep icon stroke weight and size consistent.
-11. Ensure every button, link, dropdown, input, and interactive affordance works.
-12. Include loading, empty, error, disabled, hover, focus, and selected states where relevant.
-13. Test at desktop, tablet, and mobile widths.
-14. Check for horizontal overflow, overlapping text, clipped labels, inconsistent spacing, and layout shifts.
-15. Verify color contrast and keyboard accessibility.
-16. Run the project's existing lint, type-check, test, and production build commands where available.
-17. Inspect the actual browser rendering before declaring the design complete. A successful build is not proof of visual quality.
-18. Compare all major screens against this specification, not only the landing page.
-19. Keep changes scoped and explain any intentional deviation from this brand kit.
-20. Update this file when an approved, durable design-system decision changes.
-
-### 12.1 Required review checklist
-
-Before completing a UI task, verify:
-
-- [ ] Brand typography is consistent.
-- [ ] Color tokens are used instead of arbitrary values.
-- [ ] Headings and body text have clear hierarchy.
-- [ ] Spacing follows the shared scale.
-- [ ] Borders, radii, and shadows are restrained.
-- [ ] No unnecessary cards or decorative elements were introduced.
-- [ ] Primary and secondary actions are visually distinct.
-- [ ] Hover, focus, active, disabled, loading, and error states work.
-- [ ] Mobile layout has been checked.
-- [ ] No overlapping, clipping, or horizontal overflow exists.
-- [ ] Keyboard navigation works.
-- [ ] Existing application behavior remains intact.
-- [ ] Resume preview and exported PDF remain consistent.
-- [ ] Production build and relevant tests pass.
-- [ ] Browser screenshots have been reviewed at realistic viewport sizes.
-
----
-
-## 13. CSS token reference
-
-Use this as the baseline token layer. Merge it into the existing stylesheet/theme rather than duplicating variables.
+## 14. CSS token reference
 
 ```css
 :root {
-  /* Typography */
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'SFMono-Regular', Consolas, monospace;
+  --cc-ink: #171717;
+  --cc-ink-soft: #40403e;
+  --cc-muted: #686864;
+  --cc-tertiary: #858580;
+  --cc-paper: #ffffff;
+  --cc-canvas: #fafaf9;
+  --cc-subtle: #f3f3f1;
+  --cc-hover: #ebebe8;
+  --cc-line: #e5e5e2;
+  --cc-line-strong: #cfcfca;
+  --cc-primary: #171717;
+  --cc-primary-hover: #303030;
+  --cc-on-primary: #ffffff;
+  --cc-success: #286343;
+  --cc-warning: #805600;
+  --cc-danger: #b42318;
+  --cc-focus: #315e9e;
 
-  /* Color */
-  --ink: #171717;
-  --ink-soft: #40403e;
-  --muted: #777773;
-  --muted-light: #a09f9a;
-  --paper: #ffffff;
-  --canvas: #fafaf9;
-  --warm: #f5f5f3;
-  --line: #e9e9e6;
-  --line-dark: #d9d9d4;
-  --accent: #242424;
-  --accent-dark: #000000;
-  --accent-pale: #f1f1ef;
-  --green: #386b4c;
-  --green-pale: #edf4ef;
+  --dither-low: #d8d8d5;
+  --dither-mid: #777773;
+  --dither-high: #171717;
 
-  /* Shape */
+  --font-ui: "DM Sans", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
   --radius-control: 7px;
+  --radius-menu: 8px;
   --radius-panel: 10px;
   --radius-feature: 12px;
 
-  /* Spacing */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -672,31 +475,12 @@ Use this as the baseline token layer. Merge it into the existing stylesheet/them
   --space-20: 80px;
   --space-24: 96px;
 
-  /* Layout */
-  --content-width: 1200px;
-  --page-gutter: 40px;
+  --content-max: 1240px;
+  --reading-max: 760px;
+  --page-gutter: clamp(18px, 3.2vw, 52px);
 
-  /* Motion */
   --motion-fast: 120ms;
   --motion-standard: 180ms;
   --motion-slow: 220ms;
 }
 ```
-
----
-
-## 14. Final quality bar
-
-Cold Coffee should feel like a carefully crafted developer product: the typography is confident, the interface is quiet, the evidence is easy to inspect, the editing experience is comfortable, and the exported resume is genuinely professional.
-
-When deciding between two UI solutions, prefer the one that is:
-
-1. More legible.
-2. More consistent.
-3. Less visually noisy.
-4. More useful to the user's task.
-5. Easier to maintain.
-6. More accessible.
-7. More faithful to real product data.
-
-**Do not interpret minimalism as removing useful information. Minimalism means removing visual noise while preserving clarity, capability, and trust.**
