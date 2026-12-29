@@ -4,6 +4,7 @@
  * Desktop dock is positioned horizontally; mobile dock expands upward from a trigger.
  */
 
+import { Dither } from "@/components/ui/dither";
 import { cn } from "@/lib/utils";
 import {
   AnimatePresence,
@@ -58,14 +59,14 @@ const FloatingDockMobile = ({
     <nav
       aria-label="Mobile navigation"
       className={cn(
-        "pointer-events-auto flex w-[calc(100vw-24px)] max-w-[380px] items-center justify-around gap-0 overflow-hidden rounded-full border border-[var(--cc-line)] bg-white/90 p-1 shadow-[0_10px_28px_-14px_rgba(23,23,23,0.22)] backdrop-blur-md md:hidden dark:border-white/15 dark:bg-neutral-950/90",
+        "pointer-events-auto flex w-full max-w-[380px] items-center justify-around gap-0.5 overflow-hidden rounded-full border border-[var(--cc-line-strong)]/80 bg-white/80 p-1.5 shadow-[0_12px_32px_-12px_rgba(23,23,23,0.22)] backdrop-blur-md md:hidden dark:border-white/15 dark:bg-neutral-950/80",
         className,
       )}
     >
       {items.map((item) => {
         const label = item.shortLabel ?? item.title;
         const sharedClassName = cn(
-          "relative flex min-h-[48px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full px-0.5 py-1.5 text-[10px] font-medium leading-none tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)]",
+          "relative flex min-h-[46px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10px] font-medium leading-none tracking-[-0.01em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cc-focus)]",
           item.active
             ? "bg-[var(--cc-ink)] text-[var(--cc-on-primary)] dark:bg-neutral-100 dark:text-neutral-950"
             : "text-[var(--cc-muted)] hover:bg-[var(--cc-hover)]/80 hover:text-[var(--cc-ink)] active:bg-[var(--cc-hover)] dark:text-neutral-400 dark:hover:bg-neutral-800/80 dark:hover:text-neutral-100",
@@ -130,10 +131,21 @@ const FloatingDockDesktop = ({
       onMouseMove={(e) => mouseX.set(e.clientX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "pointer-events-auto relative mx-auto hidden h-16 items-end gap-3 rounded-2xl border border-[var(--cc-line)] bg-[var(--cc-paper)] px-4 pb-3 shadow-[0_18px_40px_-28px_rgba(20,20,20,0.35)] md:flex dark:bg-neutral-950",
+        "pointer-events-auto relative mx-auto hidden h-16 items-end gap-3 rounded-2xl bg-[var(--cc-paper)] px-4 pb-3 shadow-[0_22px_48px_-24px_rgba(20,20,20,0.45)] md:flex dark:bg-neutral-950",
         className,
       )}
     >
+      <div className="pointer-events-none absolute inset-0 isolate overflow-hidden rounded-[inherit] print:hidden">
+        <Dither
+          pattern="horizon"
+          colors={["#ddd6fe", "#8b5cf6", "#5b21b6"]}
+          dotSize={1}
+          intensity={0.45}
+          speed={0.9}
+          interactive={false}
+          className="pointer-events-none absolute inset-0 opacity-70 dark:opacity-60"
+        />
+      </div>
       {items.map((item) => (
         <IconContainer mouseX={mouseX} key={item.title} {...item} />
       ))}
@@ -205,8 +217,8 @@ function IconContainer({
       className={cn(
         "relative flex aspect-square items-center justify-center rounded-full transition-colors",
         active
-          ? "bg-[var(--cc-ink)] text-[var(--cc-on-primary)] dark:bg-neutral-100 dark:text-neutral-950"
-          : "bg-[var(--cc-subtle)] text-[var(--cc-ink)] hover:bg-[var(--cc-hover)] dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700",
+          ? "bg-violet-600 text-white dark:bg-violet-500 dark:text-white"
+          : "bg-violet-50 text-[var(--cc-ink)] hover:bg-violet-100 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700",
         disabled && "cursor-not-allowed opacity-40",
       )}
     >
@@ -229,7 +241,7 @@ function IconContainer({
                 : { opacity: 0, y: 2, x: "-50%" }
             }
             transition={shouldReduceMotion ? { duration: 0.12 } : undefined}
-            className="pointer-events-none absolute -top-8 left-1/2 w-fit rounded-[5px] bg-[var(--cc-ink)] px-2 py-0.5 text-xs font-medium whitespace-pre text-white dark:bg-neutral-100 dark:text-neutral-950"
+            className="pointer-events-none absolute -top-8 left-1/2 w-fit rounded-[5px] bg-violet-950 px-2 py-0.5 text-xs font-medium whitespace-pre text-violet-50 dark:bg-violet-100 dark:text-violet-950"
           >
             {title}
           </motion.div>
