@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CheckCircle2, CircleHelp,
-  Download, ExternalLink, FileText, FolderGit2, Github, Layers, LoaderCircle, LockKeyhole,
+  Download, ExternalLink, FileText, FolderGit2, Github, Home, Layers, LoaderCircle, LockKeyhole,
   Plus, Printer, RefreshCw, RotateCcw, Save, Search, ShieldCheck, SlidersHorizontal, Sparkles, X,
 } from 'lucide-react'
 import { LandingSections } from './components/LandingSections'
@@ -14,8 +14,7 @@ import RepoExplorer, { type RepoFilters } from './components/RepoExplorer'
 import ResumePreview from './components/ResumePreview'
 import ResumeSheetScale from './components/ResumeSheetScale'
 import { FloatingDock, type FloatingDockItem } from './components/ui/floating-dock'
-import { RainbowButtonDispersion } from './components/ui/rainbow-button-dispersion'
-import { RippleButtonShaderPrism } from './components/ui/ripple-button-shader-prism'
+import HoverBorderGradientDemo from './components/hover-border-gradient-demo'
 import {
   analyzeGithubProfile, formatLanguageShare, GitHubApiError, isValidGithubUsername,
   normalizeUsername, type GithubAnalysis, type SkillEvidence,
@@ -408,7 +407,7 @@ export default function App() {
     ? [
         {
           title: 'Home',
-          icon: <img src="/logo.svg" alt="" className="h-full w-full object-contain" />,
+          icon: <Home className="h-full w-full" />,
           href: '#landing-title',
           active: true,
           onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
@@ -451,7 +450,7 @@ export default function App() {
         {
           title: 'Home',
           shortLabel: 'Home',
-          icon: <img src="/logo.svg" alt="" className="h-full w-full object-contain" />,
+          icon: <Home className="h-full w-full" />,
           href: '#',
           onClick: startOver,
         },
@@ -491,14 +490,16 @@ export default function App() {
         },
       ]
 
+  const mobileDockVisible = screen !== 'landing' && Boolean(analysis) && !analysisLoading && !analysisError
+
   return (
-    <div className={`app-shell screen-${screen} print:pb-0 ${screen === 'landing' ? '' : 'pb-[calc(6.5rem+env(safe-area-inset-bottom))]'}`}>
+    <div className={`app-shell screen-${screen} print:pb-0 ${screen === 'landing' ? '' : 'pb-[calc(7rem+env(safe-area-inset-bottom))]'}`}>
 
       <main id="main-content">
         {screen === 'landing' && (
           <>
             <header className="site-header page-width">
-              <RippleButtonShaderPrism
+              <HoverBorderGradientDemo
                 onClick={() => {
                   window.scrollTo({ top: 0, behavior: 'smooth' })
                   document.getElementById('github-username')?.focus()
@@ -511,7 +512,7 @@ export default function App() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- bundled brand mark */}
                 <img src="/logo.svg" alt="" width={24} height={21} />
-                Resume Enchantment
+                Cold Coffee
               </a>
             </header>
 
@@ -534,7 +535,9 @@ export default function App() {
                   <div className={`username-input-wrap${usernameError ? ' field-invalid' : ''}`}>
                     <span className="username-prefix" aria-hidden="true">github.com /</span>
                     <input id="github-username" name="github-username" autoComplete="username" value={usernameInput} onChange={(event) => { setUsernameInput(event.target.value); if (usernameError) setUsernameError('') }} placeholder="Enter your GitHub username" aria-describedby={usernameError ? 'username-error' : 'username-hint'} aria-invalid={Boolean(usernameError)} maxLength={39} />
-                    <RainbowButtonDispersion type="submit" label="Analyze my GitHub" disabled={analysisLoading} />
+                    <button type="submit" className="button-primary analyze-button" disabled={analysisLoading}>
+                      Analyze my GitHub <ArrowRight size={15} aria-hidden="true" />
+                    </button>
                   </div>
                   {usernameError ? <p className="field-error" id="username-error" role="alert">{usernameError}</p> : <p className="field-hint" id="username-hint"><LockKeyhole size={13} aria-hidden="true" />Free to start · No resume template hunting · Public GitHub data only</p>}
                 </form>
@@ -587,7 +590,7 @@ export default function App() {
                 <h1>{analysisError}</h1>
                 {analysisError.toLowerCase().includes('rate limit') && <p>{analysisRateLimitReset && `The current rate limit resets around ${new Date(analysisRateLimitReset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. `}You can retry then, or switch to another public profile.</p>}
                 <div className="button-row"><button type="button" className="button-primary" onClick={() => void runAnalysis(usernameInput)}><RefreshCw size={15} />Try again</button><button type="button" className="button-secondary" onClick={startOver}>Use another username</button></div>
-                <p className="tiny-note">The profile may be private, deleted, or temporarily unavailable. Resume Enchantment doesn’t use cached or placeholder profile data.</p>
+                <p className="tiny-note">The profile may be private, deleted, or temporarily unavailable. Cold Coffee doesn’t use cached or placeholder profile data.</p>
               </section>
             )}
 
@@ -626,7 +629,7 @@ export default function App() {
 
                 <RepoExplorer analysis={analysis} selected={selectedRepos} filters={filters} onSelectedChange={setSelectedRepos} onFiltersChange={setFilters} />
                 <div className="profile-bottom-cta"><div><p className="eyebrow">NEXT, YOUR CONTEXT</p><p>Choose a role and add details that GitHub can’t know.</p></div><button className="button-primary" type="button" onClick={() => goTo('setup')}>Continue to resume setup <ArrowRight size={15} aria-hidden="true" /></button></div>
-                <p className="privacy-line"><LockKeyhole size={13} />This profile is public GitHub data. Resume Enchantment does not store or send it to a private service.</p>
+                <p className="privacy-line"><LockKeyhole size={13} />This profile is public GitHub data. Cold Coffee does not store or send it to a private service.</p>
               </>
             )}
           </div>
@@ -647,7 +650,7 @@ export default function App() {
                   <label className="field"><span>Target role</span><select value={targetRole} onChange={(event) => setTargetRole(event.target.value)}>{ROLE_OPTIONS.map((role) => <option value={role} key={role}>{role}</option>)}</select></label>
                   {targetRole === 'Other / custom role' && <label className="field"><span>Your target title</span><input value={customRole} onChange={(event) => setCustomRole(event.target.value)} placeholder="e.g. Data Platform Engineer" /></label>}
                 </div>
-                <label className="field job-description-field"><span>Job description <small>optional · used only to prioritize matching skills in your draft</small></span><textarea rows={6} maxLength={8000} value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} placeholder="Paste a job description here. Resume Enchantment will not treat it as proof that you have a skill or qualification." /><span className="character-count">{jobDescription.length} / 8,000</span></label>
+                <label className="field job-description-field"><span>Job description <small>optional · used only to prioritize matching skills in your draft</small></span><textarea rows={6} maxLength={8000} value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} placeholder="Paste a job description here. Cold Coffee will not treat it as proof that you have a skill or qualification." /><span className="character-count">{jobDescription.length} / 8,000</span></label>
                 <div className="trust-callout"><CircleHelp size={16} aria-hidden="true" /><p>The job description helps sort repository-backed skills, but it never turns a requirement into a claim about you.</p></div>
               </section>
 
@@ -715,7 +718,7 @@ export default function App() {
               </aside>
 
               <section className="editor-form-panel" aria-labelledby="active-editor-title">
-                <div className="editor-panel-heading"><span className="eyebrow">EDITING {SECTION_TITLES[activeSection].toUpperCase()}</span><h2 id="active-editor-title">{SECTION_TITLES[activeSection]}</h2><p>{activeSection === 'skills' ? 'Skills found in metadata are labeled GitHub-backed. Add only skills you can stand behind.' : activeSection === 'projects' ? 'These bullets describe GitHub-visible metadata. Edit them into accurate, specific wording you can support.' : activeSection === 'experience' || activeSection === 'education' || activeSection === 'certifications' ? 'This section contains only details you added. Resume Enchantment has not independently verified them.' : 'Edit the wording, but check that each statement is accurate and personally yours.'}</p></div>
+                <div className="editor-panel-heading"><span className="eyebrow">EDITING {SECTION_TITLES[activeSection].toUpperCase()}</span><h2 id="active-editor-title">{SECTION_TITLES[activeSection]}</h2><p>{activeSection === 'skills' ? 'Skills found in metadata are labeled GitHub-backed. Add only skills you can stand behind.' : activeSection === 'projects' ? 'These bullets describe GitHub-visible metadata. Edit them into accurate, specific wording you can support.' : activeSection === 'experience' || activeSection === 'education' || activeSection === 'certifications' ? 'This section contains only details you added. Cold Coffee has not independently verified them.' : 'Edit the wording, but check that each statement is accurate and personally yours.'}</p></div>
 
                 {activeSection === 'summary' && <div className="editor-fields"><label className="field"><span>Headline</span><input value={draft.headline} maxLength={100} onChange={(event) => setDraft({ ...draft, headline: event.target.value })} placeholder="e.g. Backend software engineer" /></label><div className="field"><span>Target role <small>from setup · edit there to change direction</small></span><div className="source-value"><Sparkles size={14} />{effectiveRole || targetRole}</div></div><label className="field"><span>Profile summary <small>Generated locally from public GitHub facts and your target role</small></span><textarea rows={7} value={draft.summary} maxLength={1500} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} placeholder="Describe your work and focus in your own words." /></label><div className="provenance-panel"><span className="provenance-badge github-source"><Github size={10} />GitHub-backed</span><span>This starting draft references only your public profile and selected repositories. It contains no invented dates, achievements or metrics.</span></div></div>}
 
@@ -740,14 +743,14 @@ export default function App() {
         )}
       </main>
 
-      <footer className="app-footer"><div className="page-width"><span className="app-footer-brand"><img src="/logo.svg" alt="" width={18} height={16} />Resume Enchantment</span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
+      <footer className="app-footer"><div className="page-width"><span className="app-footer-brand"><img src="/logo.svg" alt="" width={18} height={16} />Cold Coffee</span><span><Github size={13} />Uses GitHub public API · no account or private server</span><span>Always review before you share.</span></div></footer>
 
       <div
         className={`pointer-events-none fixed inset-x-0 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 flex justify-center px-3 transition-[opacity,translate] duration-200 ease-out md:bottom-5 print:hidden ${screen === 'landing' && dockHidden ? 'md:translate-y-8 md:opacity-0' : 'translate-y-0 opacity-100'}`}
         aria-hidden={screen === 'landing' && dockHidden ? true : undefined}
         inert={screen === 'landing' && dockHidden ? true : undefined}
       >
-        <FloatingDock items={dockItems} showMobile={screen !== 'landing'} />
+        <FloatingDock items={dockItems} showMobile={mobileDockVisible} />
       </div>
 
       {toast && <div className={`toast toast-${toast.kind}`} role="status" aria-live="polite"><span className="toast-icon">{toast.kind === 'success' ? <CheckCircle2 size={17} /> : toast.kind === 'error' ? <CircleHelp size={17} /> : <Sparkles size={16} />}</span><span>{toast.message}</span><button type="button" onClick={() => setToast(null)} aria-label="Dismiss notification"><X size={15} /></button></div>}
