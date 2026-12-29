@@ -8,7 +8,7 @@ export default function HoverBorderGradientDemo({ onClick }: { onClick: () => vo
   return (
     <div className="get-started-fixed">
       <HoverBorderGradient
-        containerClassName="rounded-full"
+        containerClassName="rounded-full border-[var(--cc-line-strong)]"
         as="button"
         type="button"
         aria-label="Get started"

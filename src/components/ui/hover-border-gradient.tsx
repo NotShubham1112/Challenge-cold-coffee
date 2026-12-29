@@ -6,6 +6,15 @@ import { cn } from "@/lib/utils";
 
 type Direction = "TOP" | "LEFT" | "BOTTOM" | "RIGHT";
 
+const rotateDirection = (currentDirection: Direction, clockwise: boolean): Direction => {
+  const directions: Direction[] = ["TOP", "LEFT", "BOTTOM", "RIGHT"];
+  const currentIndex = directions.indexOf(currentDirection);
+  const nextIndex = clockwise
+    ? (currentIndex - 1 + directions.length) % directions.length
+    : (currentIndex + 1) % directions.length;
+  return directions[nextIndex];
+};
+
 type HoverBorderGradientProps = React.PropsWithChildren<{
   as?: React.ElementType;
   containerClassName?: string;
@@ -28,15 +37,6 @@ export function HoverBorderGradient({
   const [direction, setDirection] = useState<Direction>("TOP");
   const prefersReducedMotion = useReducedMotion();
 
-  const rotateDirection = (currentDirection: Direction): Direction => {
-    const directions: Direction[] = ["TOP", "LEFT", "BOTTOM", "RIGHT"];
-    const currentIndex = directions.indexOf(currentDirection);
-    const nextIndex = clockwise
-      ? (currentIndex - 1 + directions.length) % directions.length
-      : (currentIndex + 1) % directions.length;
-    return directions[nextIndex];
-  };
-
   const movingMap: Record<Direction, string> = {
     TOP: "radial-gradient(20.7% 50% at 50% 0%, hsl(0, 0%, 100%) 0%, rgba(255, 255, 255, 0) 100%)",
     LEFT: "radial-gradient(16.6% 43.1% at 0% 50%, hsl(0, 0%, 100%) 0%, rgba(255, 255, 255, 0) 100%)",
@@ -49,7 +49,7 @@ export function HoverBorderGradient({
   useEffect(() => {
     if (hovered || prefersReducedMotion) return;
     const interval = window.setInterval(() => {
-      setDirection((currentDirection) => rotateDirection(currentDirection));
+      setDirection((currentDirection) => rotateDirection(currentDirection, clockwise));
     }, duration * 1000);
     return () => window.clearInterval(interval);
   }, [hovered, duration, clockwise, prefersReducedMotion]);

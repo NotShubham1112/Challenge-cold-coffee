@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description: 'Turn public GitHub projects and repository evidence into a resume draft you can review, edit, and stand behind.',
   applicationName: 'Cold Coffee',
   openGraph: {
-    title: 'Cold Coffee — Your GitHub has a story. Make it a resume.',
+    title: 'Cold Coffee — Proof in. Resume out.',
     description: 'Turn your real projects into a professional resume, backed by the work you have actually done.',
     type: 'website',
     siteName: 'Cold Coffee',
