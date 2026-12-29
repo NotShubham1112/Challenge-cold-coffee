@@ -18,19 +18,19 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Resume Enchantment — Your GitHub has a story. Make it a resume.',
+  title: 'Cold Coffee — Proof in. Resume out.',
   description: 'Turn public GitHub projects and repository evidence into a resume draft you can review, edit, and stand behind.',
-  applicationName: 'Resume Enchantment',
+  applicationName: 'Cold Coffee',
   openGraph: {
-    title: 'Resume Enchantment — Your GitHub has a story. Make it a resume.',
+    title: 'Cold Coffee — Your GitHub has a story. Make it a resume.',
     description: 'Turn your real projects into a professional resume, backed by the work you have actually done.',
     type: 'website',
-    siteName: 'Resume Enchantment',
+    siteName: 'Cold Coffee',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Resume Enchantment',
-    description: 'Your GitHub has a story. Make it your resume.',
+    title: 'Cold Coffee',
+    description: 'Proof in. Resume out.',
   },
 }
 

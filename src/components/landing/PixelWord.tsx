@@ -2,21 +2,21 @@
 
 import { useEffect, useRef } from "react";
 
-type Tone = "ink" | "rose" | "red" | "orange" | "blue";
+type Tone = "ink";
 type Word = { text: string; tone: Tone };
 
 const WORDS: Word[] = [
   { text: "story", tone: "ink" },
-  { text: "proof", tone: "rose" },
-  { text: "craft", tone: "orange" },
-  { text: "trace", tone: "blue" },
-  { text: "build", tone: "red" },
-  { text: "stack", tone: "rose" },
-  { text: "spark", tone: "orange" },
-  { text: "shape", tone: "blue" },
+  { text: "proof", tone: "ink" },
+  { text: "craft", tone: "ink" },
+  { text: "trace", tone: "ink" },
+  { text: "build", tone: "ink" },
+  { text: "stack", tone: "ink" },
+  { text: "spark", tone: "ink" },
+  { text: "shape", tone: "ink" },
 ];
 
-const BRIGHT_TONES = ["rose", "red", "orange", "blue"] as const;
+const BRIGHT_TONES = ["ink"] as const;
 
 type Palette = Record<Tone, string>;
 
@@ -59,13 +59,7 @@ export function PixelWord() {
     const readPalette = (): Palette => {
       const styles = getComputedStyle(document.documentElement);
       const token = (name: string, fallback: string) => styles.getPropertyValue(name).trim() || fallback;
-      return {
-        ink: token("--cc-ink", "#141414"),
-        rose: token("--cc-word-rose", "#ff2a8a"),
-        red: token("--cc-word-red", "#ff3b30"),
-        orange: token("--cc-word-orange", "#ff7a1a"),
-        blue: token("--cc-word-blue", "#1f6fff"),
-      };
+      return { ink: token("--cc-ink", "#171717") };
     };
 
     const dissolve = (word: Word) => {

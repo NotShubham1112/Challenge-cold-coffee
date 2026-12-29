@@ -405,7 +405,7 @@ export function LandingSections({ onStart }: { onStart: () => void }) {
             <span className="site-footer-brand">
               {/* eslint-disable-next-line @next/next/no-img-element -- bundled brand mark */}
               <img src="/logo.svg" alt="" width={26} height={23} />
-              Resume Enchantment
+              Cold Coffee
             </span>
             <nav className="site-footer-links" aria-label="Footer">
               <a href="#problem">Problem</a>
@@ -415,7 +415,7 @@ export function LandingSections({ onStart }: { onStart: () => void }) {
               <span className="site-footer-divider" aria-hidden="true" />
               <a
                 href="https://github.com/NotShubham1112/Challenge-cold-coffee"
-                aria-label="Resume Enchantment on GitHub"
+                aria-label="Cold Coffee on GitHub"
                 className="site-footer-icon"
               >
                 <Github size={16} aria-hidden="true" />
@@ -423,11 +423,11 @@ export function LandingSections({ onStart }: { onStart: () => void }) {
             </nav>
           </div>
           <p className="site-footer-meta">
-            &copy; 2026 Resume Enchantment. Public GitHub data only &mdash; review every line before
+            &copy; 2026 Cold Coffee. Public GitHub data only &mdash; review every line before
             you share.
           </p>
           <div className="site-footer-wordmark" aria-hidden="true">
-            <span>Resume Enchantment</span>
+            <span>Cold Coffee</span>
           </div>
         </div>
       </footer>
