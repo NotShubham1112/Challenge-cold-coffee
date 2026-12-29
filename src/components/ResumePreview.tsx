@@ -85,7 +85,7 @@ export default function ResumePreview({ profile, draft, template, visibleSection
             </div>
             {project.language && <div className="resume-entry-meta"><span>{project.language}</span></div>}
           </div>
-          <BulletList items={project.bullets} />
+          <BulletList items={project.bullets.filter((bullet) => bullet.trim().toLocaleLowerCase() !== project.description.trim().toLocaleLowerCase())} />
           {project.url.startsWith('https://github.com/') && <a className="resume-project-link" href={project.url} target="_blank" rel="noreferrer">github.com/{project.url.slice('https://github.com/'.length)}</a>}
         </article>
       ))}
