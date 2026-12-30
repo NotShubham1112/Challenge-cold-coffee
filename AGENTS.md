@@ -17,5 +17,8 @@ Before making any UI, UX, styling, component, layout, typography, color, interac
 - Run `npm run typecheck`, `npm test` and `npm run build` where available.
 - Never claim visual QA or functionality verification without actually performing it.
 
+## Resume generation / resume intelligence
+- When creating, reviewing, tailoring, or validating resume generation logic, resume content rules, bullet quality, or resume QA in this product, use the `cold-coffee-resume-intelligence` skill (`.agents/skills/cold-coffee-resume-intelligence/SKILL.md`).
+
 ## Legacy design files
 `BRAND_KIT_HYBRID.md`, `BRAND_KIT_CLAUDE.md` and `BRAND_KIT_COMPARISON.md` are historical proposals only. Do not use them as implementation instructions. If they conflict with BRAND_KIT.md, follow BRAND_KIT.md.
